@@ -212,15 +212,15 @@ def parse_lacasablu(html, ctx):
 
 
 def parse_bozskalahvice(html, ctx):
-    """Homepage slider: one slide is the cultural programme, the other the menu."""
+    """Page "Obědy": the week's menu is one picture under /fotkyNNN/OBedy/,
+    named by the Monday it starts, e.g. 261207.png (YYMMDD)."""
     images, seen = [], set()
-    for src in re.findall(r'["\'(]((?:https?://www\.bozskalahvice\.cz)?/fotky\d+/slider/[^"\')\s]+)', html):
+    for src in re.findall(r'["\'(]((?:https?://(?:www\.)?bozskalahvice\.cz)?/fotky\d+/obedy/[^"\')\s]+)', html, re.I):
         url = urllib.parse.urljoin(ctx["url"], src)
-        name = url.rsplit("/", 1)[-1]
-        if url in seen or re.search(r"program", name, re.I):
+        if url in seen:
             continue
         seen.add(url)
-        m = re.search(r"_(\d{2})(\d{2})(\d{2})(?:_|\.)", name)  # e.g. ..._261005_2.png
+        m = re.match(r"(\d{2})(\d{2})(\d{2})(?:\D|$)", url.rsplit("/", 1)[-1])
         date = None
         if m:
             try:
@@ -228,6 +228,8 @@ def parse_bozskalahvice(html, ctx):
             except ValueError:
                 pass
         images.append({"url": url, "date": date})
+    if not images:
+        raise ValueError("no menu image under /fotky…/OBedy/")
     return {"images": images}
 
 
@@ -472,7 +474,7 @@ SOURCES = [
     {"id": "lokal", "name": "Lokál Dlouhááá", "url": "https://lokal-dlouha.ambi.cz/menu/denni-menu", "parser": parse_lokal,
      "note": "jeden student má slevu 20 % na až 2 jídla"},
     {"id": "lacasablu", "name": "La Casa Blů", "url": "https://lacasablu.cz/", "parser": parse_lacasablu},
-    {"id": "bozskalahvice", "name": "Božská lahvice", "url": "https://www.bozskalahvice.cz/", "parser": parse_bozskalahvice},
+    {"id": "bozskalahvice", "name": "Božská lahvice", "url": "https://www.bozskalahvice.cz/jidelni-listek", "parser": parse_bozskalahvice},
     {"id": "kathmandu", "name": "Kathmandu", "url": "https://restauracekathmandu.cz/denni-menu", "parser": parse_kathmandu,
      "note": "ceny bez polévky / s polévkou", "group": ["faculty", "nedochvilni"]},
     {"id": "uparlamentu", "name": "U Parlamentu", "url": "https://uparlamentu.cz/", "parser": parse_uparlamentu},
