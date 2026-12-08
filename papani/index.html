@@ -109,10 +109,13 @@ ul.links a{color:var(--accent)}
 /* Data: branch papani-data, written by .github/workflows/papani.yml */
 const DATA="https://raw.githubusercontent.com/petrhrebenar/petrhrebenar.github.io/papani-data/";
 /* Groups of restaurants; a restaurant without "group" in the data is in the first one. */
-const GROUPS=[["faculty","Faculty"],["nedochvilni","Nedochvilní"]];
-/* These restaurants come first, in this order; the rest keep the order of the data. */
-const TOP=["mensa","bozskalahvice","lacasablu","castello","kolkovna","uparlamentu","kathmandu","lokal"];
-const rank=r=>{const i=TOP.indexOf(r.id);return i<0?TOP.length:i};
+const GROUPS=[["faculty","Faculty"],["nedochvilni","Nedochvilní"],["magos","Magos"]];
+/* Order of the restaurants in a group; restaurants not listed follow in the order of the data. */
+const ORDER={
+  faculty:["mensa","bozskalahvice","lacasablu","castello","kolkovna","uparlamentu","kathmandu","lokal"],
+  magos:["hybernska","ppas","farina","fuze","kathmandu","sia","donna","zlatalyra","svetozor"],
+};
+const rank=r=>{const o=ORDER[group]||[],i=o.indexOf(r.id);return i<0?o.length:i};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* When the data is refreshed: a Claude scheduled task (Prague time, Monday to Friday) starts
    the workflow .github/workflows/papani.yml, waits for it, turns new menu images into text and

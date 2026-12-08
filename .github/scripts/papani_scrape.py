@@ -468,6 +468,135 @@ def parse_mensa(text, ctx):
     return {"days": days}
 
 
+def parse_menubot_js(text, ctx):
+    """menubot.cz export script (export/dailymenu_a.js) that document.write()s
+    the menu: an <h1> with the day ("Středa 9. prosince" or "Středa 9/12"),
+    then .dm-cat blocks (a block without a heading continues the previous one)."""
+    parts = [json.loads(m) for m in re.findall(r'document\.write\(("(?:[^"\\]|\\.)*")\)', text)]
+    if not parts:
+        raise ValueError("menu script not found")
+    soup = BeautifulSoup("".join(parts), "html.parser")
+    days, date, cur = {}, None, None
+    for e in soup.find_all(["h1", "div"]):
+        if e.name == "h1":
+            t = clean(e.get_text(" ")).lower()
+            m = re.search(r"(\d{1,2})\.\s*(" + "|".join(MONTHS) + ")", t) or re.search(r"(\d{1,2})\s*[/.]\s*(\d{1,2})", t)
+            if m:
+                month = MONTHS.index(m.group(2)) + 1 if m.group(2) in MONTHS else int(m.group(2))
+                date, cur = nearest_year(int(m.group(1)), month, ctx["today"]).isoformat(), None
+            continue
+        if "dm-cat" not in (e.get("class") or []) or date is None:
+            continue
+        head = e.select_one(".dm-cat-title h2")
+        if head or cur is None:
+            cur = {"name": clean(head.get_text(" ")) if head else "", "items": [], "extra": False}
+            days.setdefault(date, []).append(cur)
+        for it in e.select(".dm-item"):
+            h3 = it.find("h3")
+            if not h3:
+                continue
+            name = clean(h3.get_text(" "))
+            if name.isupper():
+                name = name[:1] + name[1:].lower()
+            desc = next((clean(x.get_text(" ")) for x in it.find_all("p")
+                         if clean(x.get_text(" ")) and not re.fullmatch(r"[\d\s,./abc]+", clean(x.get_text(" ")))), "")
+            ptxt = " ".join(clean(x.get_text(" ")) for x in it.select("td[align=right], strong.alerg"))
+            m = re.search(r"(\d[\d ]*)\s*(?:,\s*[-–]|Kč)", ptxt)
+            item = {"name": name, "price": f"{m.group(1).replace(' ', '')} Kč" if m else ""}
+            if desc:
+                item["desc"] = desc
+            cur["items"].append(item)
+    return {"days": {d: [s for s in secs if s["items"]] for d, secs in days.items()}}
+
+
+def this_week(weekday, today):
+    """Date of the given weekday (0 = Monday) in the week of today."""
+    return today - dt.timedelta(days=today.weekday()) + dt.timedelta(days=weekday)
+
+
+def parse_farina(html, ctx):
+    """WordPress/Elementor page: today's menu under the weekday name (no date),
+    then "Týdenní nabídka" with its own headings, dish and price as separate fields."""
+    soup = BeautifulSoup(html, "html.parser")
+    toks = []
+    for e in soup.select("h2.elementor-heading-title, .jet-listing-dynamic-field__content"):
+        toks.append((e.name == "h2", clean(e.get_text(" "))))
+    days, week, date, cur, mode = {}, [], None, None, None
+    for i, (head, t) in enumerate(toks):
+        if head:
+            low = t.lower()
+            if low == "denní nabídka":
+                mode, cur = "day", None
+            elif low == "týdenní nabídka":
+                mode, cur = "week", None
+            elif low in ("kontakt",) or low.startswith("staňte se"):
+                break
+            elif mode == "week":
+                cur = {"name": t, "items": [], "extra": False}
+                week.append(cur)
+            continue
+        if t.lower() in WEEKDAYS[:5]:
+            date = this_week(WEEKDAYS.index(t.lower()), ctx["today"]).isoformat()
+            continue
+        if re.fullmatch(r"\d[\d ]*\s*Kč", t) or mode is None:
+            continue
+        nxt = toks[i + 1][1] if i + 1 < len(toks) and not toks[i + 1][0] else ""
+        item = {"name": t, "price": price(nxt) if re.fullmatch(r"\d[\d ]*\s*Kč", nxt) else ""}
+        if mode == "day":
+            if date is None:
+                continue
+            if cur is None:
+                cur = {"name": "Denní nabídka", "items": [], "extra": False}
+                days.setdefault(date, []).append(cur)
+            cur["items"].append(item)
+        elif cur is not None:
+            cur["items"].append(item)
+    out = {"days": days}
+    if week:
+        out["week"] = {"label": "týdenní nabídka", "sections": [w for w in week if w["items"]]}
+    return out
+
+
+def parse_svetozor(html, ctx):
+    """Webnode page: one table with today's date in the first row, headings
+    ending with ":" and dish/price rows ("189,-")."""
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.select_one("#mainContent table")
+    if table is None:
+        raise ValueError("menu table not found")
+    date, secs, cur = None, [], None
+    for tr in table.find_all("tr"):
+        cells = [clean(td.get_text(" ")) for td in tr.find_all("td")]
+        cells = [c for c in cells if c] + ["", ""]
+        if date is None:
+            m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", cells[0])
+            if m:
+                date = dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+                continue
+        if not cells[0]:
+            continue
+        if cells[0].endswith(":") and not cells[1]:
+            name = cells[0].rstrip(":").strip()
+            cur = {"name": name, "items": [], "extra": name.lower() not in ("polévky", "hlavní jídla", "bezmasá jídla", "denní menu")}
+            secs.append(cur)
+            continue
+        if cur is None:
+            cur = {"name": "", "items": [], "extra": False}
+            secs.append(cur)
+        cur["items"].append({"name": cells[0], "price": price(cells[1])})
+    if date is None:
+        raise ValueError("date not found")
+    return {"days": {date: [s for s in secs if s["items"]]}}
+
+
+def parse_donna(html, ctx):
+    """The lunch menu is a picture behind the link /soubor/poledni-menu/."""
+    for href in re.findall(r'href=["\']([^"\']*/soubor/poledni-menu/?)["\']', html):
+        url = urllib.parse.urljoin(ctx["url"], href)
+        return {"images": [{"url": url}]}
+    raise ValueError("link to the lunch menu not found")
+
+
 SOURCES = [
     {"id": "kolkovna", "name": "Kolkovna (V Kolkovně)", "url": "https://vkolkovne.kolkovna.cz/", "parser": parse_kolkovna},
     {"id": "castello", "name": "Pizzeria Castello", "url": "https://pizzeriacastello.cz/", "parser": parse_castello},
@@ -476,7 +605,7 @@ SOURCES = [
     {"id": "lacasablu", "name": "La Casa Blů", "url": "https://lacasablu.cz/", "parser": parse_lacasablu},
     {"id": "bozskalahvice", "name": "Božská lahvice", "url": "https://www.bozskalahvice.cz/jidelni-listek", "parser": parse_bozskalahvice},
     {"id": "kathmandu", "name": "Kathmandu", "url": "https://restauracekathmandu.cz/denni-menu", "parser": parse_kathmandu,
-     "note": "ceny bez polévky / s polévkou", "group": ["faculty", "nedochvilni"]},
+     "note": "ceny bez polévky / s polévkou", "group": ["faculty", "nedochvilni", "magos"]},
     {"id": "uparlamentu", "name": "U Parlamentu", "url": "https://uparlamentu.cz/", "parser": parse_uparlamentu},
     {"id": "mensa", "name": "Menza Právnická", "url": "https://kam-septim-fe.is.cuni.cz/menu?canteen=11&view=week",
      "fetch": fetch_mensa, "canteen": 11, "parser": parse_mensa, "note": "ceny běžná / studenti"},
@@ -489,6 +618,20 @@ SOURCES = [
     # same site template as Kathmandu
     {"id": "everest", "name": "Everest", "url": "https://www.restauraceeverest.cz/denni-menu", "parser": parse_kathmandu,
      "note": "ceny bez polévky / s polévkou", "group": "nedochvilni"},
+    # group "magos"
+    {"id": "hybernska", "name": "Restaurace Hybernská", "url": "https://www.restauracehybernska.cz/",
+     "data_url": "https://www.menubot.cz/app/users/hybernska759632459849849849/export/dailymenu_a.js",
+     "parser": parse_menubot_js, "group": "magos"},
+    {"id": "ppas", "name": "Jídelna PPAS", "url": "https://jidelna.ppas.cz/", "parser": None, "group": "magos"},
+    {"id": "farina", "name": "Farina", "url": "https://farina.cz/poledni-menu/", "parser": parse_farina, "group": "magos"},
+    {"id": "fuze", "name": "Fuze", "url": "https://www.fuze.cz/", "parser": None, "group": "magos"},
+    {"id": "sia", "name": "SIA Restaurant", "url": "https://www.siarestaurant.cz/",
+     "data_url": "https://www.menubot.cz/app/users/sia484626412569856654/export/dailymenu_a.js",
+     "parser": parse_menubot_js, "group": "magos"},
+    {"id": "donna", "name": "Pizzeria Donna", "url": "https://www.pizzadonna.cz/", "parser": parse_donna, "group": "magos"},
+    {"id": "zlatalyra", "name": "Zlatá Lyra", "url": "https://www.zlatalyra.cz/", "parser": None, "group": "magos",
+     "note": "polední menu na webu nemá, jen jídelní lístek"},
+    {"id": "svetozor", "name": "Jídelna Světozor", "url": "https://www.jidelnasvetozor.cz/", "parser": parse_svetozor, "group": "magos"},
     # An entry with "parser": None is shown as a plain link.
 ]
 
