@@ -1,0 +1,16 @@
+name: papani-probe
+on:
+  push:
+    branches: [papani-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, 'dump')"
+    steps:
+      - uses: actions/checkout@v5
+      - run: python probe.py
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add dump && git commit -q -m "dump" && git push -q origin HEAD:papani-probe
