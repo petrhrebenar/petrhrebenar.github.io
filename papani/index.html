@@ -111,7 +111,7 @@ const DATA="https://raw.githubusercontent.com/petrhrebenar/petrhrebenar.github.i
 /* Groups of restaurants; a restaurant without "group" in the data is in the first one. */
 const GROUPS=[["faculty","Faculty"],["nedochvilni","Nedochvilní"]];
 /* These restaurants come first, in this order; the rest keep the order of the data. */
-const TOP=["bozskalahvice","lacasablu"];
+const TOP=["mensa","bozskalahvice","lacasablu","castello","kolkovna","uparlamentu","kathmandu","lokal"];
 const rank=r=>{const i=TOP.indexOf(r.id);return i<0?TOP.length:i};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* When the data is refreshed: a Claude scheduled task (Prague time, Monday to Friday) starts
