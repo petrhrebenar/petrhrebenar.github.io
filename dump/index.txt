@@ -1,0 +1,3 @@
+OK https://www.menubot.cz/app/users/hybernska759632459849849849/export/dailymenu_a.js application/javascript https://www.menubot.cz/app/users/hybernska759632459849849849/export/dailymenu_a.js 17910
+OK https://www.menubot.cz/app/users/sia484626412569856654/export/dailymenu_a.js application/javascript https://www.menubot.cz/app/users/sia484626412569856654/export/dailymenu_a.js 17239
+OK https://menubot.cz/app/users/hybernska759632459849849849/export/dailymenu_a.js application/javascript https://menubot.cz/app/users/hybernska759632459849849849/export/dailymenu_a.js 17910
