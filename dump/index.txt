@@ -1,0 +1,39 @@
+OK https://www.restauracehybernska.cz/ -> www.restauracehybernska.cz_.html text/html final=https://www.restauracehybernska.cz/ 47923
+OK https://www.restauracehybernska.cz/user/documents/css/mmenu.css -> www.restauracehybernska.cz_user_documents_css_mmenu.css.bin text/css final=https://www.restauracehybernska.cz/user/documents/css/mmenu.css 47572
+OK https://www.restauracehybernska.cz/klient/zapomenute-heslo/ -> www.restauracehybernska.cz_klient_zapomenute-heslo_.html text/html final=https://www.restauracehybernska.cz/klient/zapomenute-heslo/ 47942
+OK https://www.restauracehybernska.cz/menu/ -> www.restauracehybernska.cz_menu_.html text/html final=https://www.restauracehybernska.cz/menu/ 47246
+ERR https://jidelna.ppas.cz/ <urlopen error timed out>
+OK https://farina.cz/poledni-menu/ -> farina.cz_poledni-menu_.html text/html final=https://farina.cz/poledni-menu/ 133134
+OK https://farina.cz/poledni-menu/feed/ -> farina.cz_poledni-menu_feed_.bin application/rss+xml final=https://farina.cz/poledni-menu/feed/ 5126
+OK https://farina.cz/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=4.3.2 -> farina.cz_wp-content_plugins_elementor-pro_assets_css_widget-nav-menu.min.css_ver_4.3.2.bin text/css final=https://farina.cz/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=4.3.2 27363
+OK https://farina.cz/jidelni-listek/ -> farina.cz_jidelni-listek_.html text/html final=https://farina.cz/jidelni-listek/ 328227
+OK https://farina.cz/wp-content/uploads/2025/08/obchodni-podminky.pdf -> farina.cz_wp-content_uploads_2025_08_obchodni-podminky.pdf.pdf application/pdf final=https://farina.cz/wp-content/uploads/2025/08/obchodni-podminky.pdf 66019
+OK https://farina.cz/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/menu-item/style.min.css?ver=520000 -> farina.cz_wp-content_plugins_sitepress-multilingual-cms_templates_language-switchers_menu-item_style.min.css_ver_520000.bin text/css final=https://farina.cz/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/menu-item/style.min.css?ver=520000 402
+OK https://farina.cz/poledni-menu/page/2/ -> farina.cz_poledni-menu_page_2_.html text/html final=https://farina.cz/poledni-menu/page/2/ 133388
+OK https://farina.cz/wp-content/uploads/2025/08/gdpr.pdf -> farina.cz_wp-content_uploads_2025_08_gdpr.pdf.pdf application/pdf final=https://farina.cz/wp-content/uploads/2025/08/gdpr.pdf 54526
+ERR https://www.fuze.cz/ <urlopen error timed out>
+OK https://www.siarestaurant.cz/ -> www.siarestaurant.cz_.html text/html final=https://www.siarestaurant.cz/ 56597
+OK https://www.siarestaurant.cz/klient/zapomenute-heslo/ -> www.siarestaurant.cz_klient_zapomenute-heslo_.html text/html final=https://www.siarestaurant.cz/klient/zapomenute-heslo/ 57005
+OK https://www.siarestaurant.cz/menu/ -> www.siarestaurant.cz_menu_.html text/html final=https://www.siarestaurant.cz/menu/ 57049
+OK https://www.siarestaurant.cz/eng/menu/ -> www.siarestaurant.cz_eng_menu_.html text/html final=https://www.siarestaurant.cz/eng/menu/ 59133
+OK https://www.pizzeriadonna.cz/ -> www.pizzeriadonna.cz_.html text/html final=https://www.pizzadonna.cz/ 33611
+OK https://www.pizzadonna.cz/soubor/poledni-menu/ -> www.pizzadonna.cz_soubor_poledni-menu_.jpg image/jpeg final=https://www.pizzadonna.cz/soubor/poledni-menu/ 398883
+OK https://www.pizzadonna.cz/soubor/stale-menu-pdf/ -> www.pizzadonna.cz_soubor_stale-menu-pdf_.pdf application/pdf final=https://www.pizzadonna.cz/soubor/stale-menu-pdf/ 524270
+OK https://www.zlatalyra.cz/ -> www.zlatalyra.cz_.html text/html final=https://zlatalyra.cz:443/?lang=cs 135772
+EXTLINK https://www.zlatalyra.cz/ https://cdn.website.dish.co/media/9d/ff/10324907/Jidelni-listek.pdf
+OK https://www.jidelnasvetozor.cz/ -> www.jidelnasvetozor.cz_.html text/html final=https://jidelnasvetozor.webnode.cz/ 21146
+OK https://jidelnasvetozor.webnode.cz/favicon16.svg -> jidelnasvetozor.webnode.cz_favicon16.svg.bin image/svg+xml final=https://jidelnasvetozor.webnode.cz/favicon16.svg 1774
+OK https://jidelnasvetozor.webnode.cz/sitemap/ -> jidelnasvetozor.webnode.cz_sitemap_.html text/html final=https://jidelnasvetozor.webnode.cz/sitemap/ 15293
+OK https://jidelnasvetozor.webnode.cz/ -> jidelnasvetozor.webnode.cz_.html text/html final=https://jidelnasvetozor.webnode.cz/ 21146
+OK https://jidelnasvetozor.webnode.cz/o-nas/ -> jidelnasvetozor.webnode.cz_o-nas_.html text/html final=https://jidelnasvetozor.webnode.cz/o-nas/ 13593
+OK https://jidelnasvetozor.webnode.cz/rss/ -> jidelnasvetozor.webnode.cz_rss_.html text/html final=https://jidelnasvetozor.webnode.cz/rss/ 14075
+OK https://jidelnasvetozor.webnode.cz/rss/all.xml -> jidelnasvetozor.webnode.cz_rss_all.xml.bin text/xml final=https://jidelnasvetozor.webnode.cz/rss/all.xml 2178
+OK https://jidelnasvetozor.webnode.cz/english-menu/ -> jidelnasvetozor.webnode.cz_english-menu_.html text/html final=https://jidelnasvetozor.webnode.cz/english-menu/ 17600
+OK https://jidelnasvetozor.webnode.cz/home/ -> jidelnasvetozor.webnode.cz_home_.html text/html final=https://jidelnasvetozor.webnode.cz/ 21146
+OK https://jidelnasvetozor.webnode.cz/favicon.svg -> jidelnasvetozor.webnode.cz_favicon.svg.bin image/svg+xml final=https://jidelnasvetozor.webnode.cz/favicon.svg 2275
+OK https://jidelnasvetozor.webnode.cz/favicon.ico -> jidelnasvetozor.webnode.cz_favicon.ico.bin image/x-icon final=https://jidelnasvetozor.webnode.cz/favicon.ico 16958
+OK https://jidelnasvetozor.webnode.cz/hospodsky-kviz/ -> jidelnasvetozor.webnode.cz_hospodsky-kviz_.html text/html final=https://jidelnasvetozor.webnode.cz/hospodsky-kviz/ 15500
+OK https://jidelnasvetozor.webnode.cz/pronajem-prostor/ -> jidelnasvetozor.webnode.cz_pronajem-prostor_.html text/html final=https://jidelnasvetozor.webnode.cz/pronajem-prostor/ 12840
+OK https://jidelnasvetozor.webnode.cz/prani-a-stiznosti/ -> jidelnasvetozor.webnode.cz_prani-a-stiznosti_.html text/html final=https://jidelnasvetozor.webnode.cz/prani-a-stiznosti/ 17921
+OK https://jidelnasvetozor.webnode.cz/kontakt/ -> jidelnasvetozor.webnode.cz_kontakt_.html text/html final=https://jidelnasvetozor.webnode.cz/kontakt/ 21441
+OK https://jidelnasvetozor.webnode.cz/oteviraci-doba/ -> jidelnasvetozor.webnode.cz_oteviraci-doba_.html text/html final=https://jidelnasvetozor.webnode.cz/oteviraci-doba/ 13311
