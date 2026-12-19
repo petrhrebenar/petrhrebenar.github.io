@@ -578,8 +578,6 @@ function renderGuide(){
       el("div",{class:"tblwrap"},el("table",{},el("thead",{},el("tr",{},["Method","Roast","Recipe","Grind"].map(h=>el("th",{},h)))),el("tbody",{},rows)))));
     const gs=RULES.grinder_scales||{};
     box.append(el("div",{class:"card"},el("h3",{},t("guideScale")),Object.entries(gs).map(([k,v])=>el("p",{class:"small"},el("b",{},k.replace(/_/g," ")+": "),v.scale||"",(v.flags&&v.flags.length)?el("span",{class:"muted"}," ("+v.flags.join("; ")+")"):null))));
-    const urls=[...new Set(RULES.rows.flatMap(r=>r.sources||[]).concat((RULES.modifiers||[]).flatMap(m=>m.sources||[])))];
-    box.append(el("div",{class:"card"},el("details",{},el("summary",{},"Sources"),el("ul",{class:"small"},urls.map(u=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener"},u)))))));
   }
   box.append(el("div",{class:"card"},el("div",{class:"row"},
     el("button",{class:"btn",disabled:!state.data||state.demo,onclick:async()=>{const b=await encryptData(state.data,state.key,state.salt,state.iter);download("coffee-backup-"+today()+".enc.json",JSON.stringify(b))}},t("backup")),
