@@ -1,0 +1,813 @@
+{
+"version": 1,
+"generated": "2026-12-19",
+"grind_values_are": "starting ranges to calibrate",
+"rows": [
+{
+"method_variant": "dedica_bottomless",
+"roast": "light",
+"process": "any",
+"dose_g": [
+14,
+16
+],
+"yield_g": [
+36,
+40
+],
+"ratio": "1:2.25-1:2.5",
+"dedica_level": "medium",
+"time_s": [
+25,
+30
+],
+"preinfusion_s": "4-5 fixed by machine",
+"grind": {
+"opus": [
+1,
+1.75
+],
+"timemore_clicks": [
+24,
+28
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "16 g in single-wall 51 mm basket (25 mm deep); Kaffeemacher measured Low 90-91, Medium 92-93, High 95-97 C and recommends Medium for most incl. light; High only for very light. 25-30 s and roast tweaks (light longer ratio, dark shorter/cooler) from general 58 mm dial-in guide, not Dedica-specific. Per-roast grind split within Opus 1-2.5 and Timemore 0.8-1.1 turn is interpolated, not sourced per roast. Very light/high-altitude: try High level. | Dose conflict between sources: 13-14 g (completehomebarista, 51 mm non-pressurized) vs 16 g (Kaffeemacher); range 14-16 g, scale yield to ~1:2-2.5.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://beanbox.com/blog/dial-in-espresso",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "dedica_bottomless",
+"roast": "medium",
+"process": "any",
+"dose_g": [
+14,
+16
+],
+"yield_g": [
+32,
+36
+],
+"ratio": "1:2-1:2.25",
+"dedica_level": "medium",
+"time_s": [
+25,
+30
+],
+"preinfusion_s": "4-5 fixed by machine",
+"grind": {
+"opus": [
+1.25,
+2
+],
+"timemore_clicks": [
+26,
+30
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "16 g in single-wall 51 mm basket (25 mm deep); Kaffeemacher measured Low 90-91, Medium 92-93, High 95-97 C and recommends Medium for most incl. light; High only for very light. 25-30 s and roast tweaks (light longer ratio, dark shorter/cooler) from general 58 mm dial-in guide, not Dedica-specific. Per-roast grind split within Opus 1-2.5 and Timemore 0.8-1.1 turn is interpolated, not sourced per roast. | Dose conflict between sources: 13-14 g (completehomebarista, 51 mm non-pressurized) vs 16 g (Kaffeemacher); range 14-16 g, scale yield to ~1:2-2.5.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://beanbox.com/blog/dial-in-espresso",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "dedica_bottomless",
+"roast": "dark",
+"process": "any",
+"dose_g": [
+14,
+16
+],
+"yield_g": [
+28,
+32
+],
+"ratio": "1:1.75-1:2",
+"dedica_level": "low",
+"time_s": [
+25,
+30
+],
+"preinfusion_s": "4-5 fixed by machine",
+"grind": {
+"opus": [
+1.5,
+2.5
+],
+"timemore_clicks": [
+28,
+33
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "16 g in single-wall 51 mm basket (25 mm deep); Kaffeemacher measured Low 90-91, Medium 92-93, High 95-97 C and recommends Medium for most incl. light; High only for very light. 25-30 s and roast tweaks (light longer ratio, dark shorter/cooler) from general 58 mm dial-in guide, not Dedica-specific. Per-roast grind split within Opus 1-2.5 and Timemore 0.8-1.1 turn is interpolated, not sourced per roast. | Dose conflict between sources: 13-14 g (completehomebarista, 51 mm non-pressurized) vs 16 g (Kaffeemacher); range 14-16 g, scale yield to ~1:2-2.5.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://beanbox.com/blog/dial-in-espresso",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "dedica_pressurized",
+"roast": "light",
+"process": "any",
+"dose_g": 14,
+"yield_g": 28,
+"ratio": "1:2",
+"dedica_level": "medium",
+"time_s": [
+20,
+30
+],
+"grind": {
+"opus": [
+2,
+2.5
+],
+"timemore_clicks": [
+30,
+33
+],
+"status": "starting range, calibrate by taste; pressurized basket barely responds to grind"
+},
+"note": "Stock dual-wall basket ~14 g in/28 g out (Kaffeemacher test). It produces crema regardless of grind, so grind changes matter little; use coarser end of espresso range to avoid choking. Taste via dose/yield/temperature instead. Grind values are an assumption (coarse end of espresso range), weakly sourced.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "dedica_pressurized",
+"roast": "medium",
+"process": "any",
+"dose_g": 14,
+"yield_g": 28,
+"ratio": "1:2",
+"dedica_level": "medium",
+"time_s": [
+20,
+30
+],
+"grind": {
+"opus": [
+2,
+2.5
+],
+"timemore_clicks": [
+30,
+33
+],
+"status": "starting range, calibrate by taste; pressurized basket barely responds to grind"
+},
+"note": "Stock dual-wall basket ~14 g in/28 g out (Kaffeemacher test). It produces crema regardless of grind, so grind changes matter little; use coarser end of espresso range to avoid choking. Taste via dose/yield/temperature instead. Grind values are an assumption (coarse end of espresso range), weakly sourced.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "dedica_pressurized",
+"roast": "dark",
+"process": "any",
+"dose_g": 14,
+"yield_g": 28,
+"ratio": "1:2",
+"dedica_level": "low",
+"time_s": [
+20,
+30
+],
+"grind": {
+"opus": [
+2,
+2.5
+],
+"timemore_clicks": [
+30,
+33
+],
+"status": "starting range, calibrate by taste; pressurized basket barely responds to grind"
+},
+"note": "Stock dual-wall basket ~14 g in/28 g out (Kaffeemacher test). It produces crema regardless of grind, so grind changes matter little; use coarser end of espresso range to avoid choking. Taste via dose/yield/temperature instead. Grind values are an assumption (coarse end of espresso range), weakly sourced.",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings"
+]
+},
+{
+"method_variant": "aeropress_filter",
+"roast": "light",
+"process": "any",
+"dose_g": 11,
+"water_g": 200,
+"ratio": "1:18.2",
+"temp_c": [
+96,
+99
+],
+"time_s": 200,
+"bloom_s": 0,
+"steep_s": 120,
+"swirl_then_wait_s": 30,
+"pour_s": 10,
+"press_s": 30,
+"grind": {
+"opus": [
+5,
+6
+],
+"timemore_clicks": [
+36,
+48
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Hoffmann Ultimate: standard (not inverted) position, no rinse, pour 200 g, plunger 1 cm in, wait 2:00, swirl, wait 0:30, press ~30 s; 99 C for light; aeroprecipe gives 90-95 C medium, 85-90 C dark; dose 12-13 g suggested for medium/dark (secondary source). Suits thin/clean preference. Flow Control cap: same recipe, no inversion needed. Grind: AeroPress says Opus 'middle of pour-over range' (Opus range per HCG 2-8.75 AeroPress); finer for light, coarser for dark (PDG). Timemore ESP Pro clicks derived from manufacturer pour-over 1.4-2.0 turns (42-60 clicks) - unverified.",
+"sources": [
+"https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "aeropress_filter",
+"roast": "medium",
+"process": "any",
+"dose_g": [
+11,
+13
+],
+"water_g": 200,
+"ratio": "1:15.4-1:18.2",
+"temp_c": [
+90,
+95
+],
+"time_s": 200,
+"bloom_s": 0,
+"steep_s": 120,
+"swirl_then_wait_s": 30,
+"pour_s": 10,
+"press_s": 30,
+"grind": {
+"opus": [
+5.5,
+6.5
+],
+"timemore_clicks": [
+40,
+52
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Hoffmann Ultimate: standard (not inverted) position, no rinse, pour 200 g, plunger 1 cm in, wait 2:00, swirl, wait 0:30, press ~30 s; 99 C for light; aeroprecipe gives 90-95 C medium, 85-90 C dark; dose 12-13 g suggested for medium/dark (secondary source). Suits thin/clean preference. Flow Control cap: same recipe, no inversion needed. Grind: AeroPress says Opus 'middle of pour-over range' (Opus range per HCG 2-8.75 AeroPress); finer for light, coarser for dark (PDG). Timemore ESP Pro clicks derived from manufacturer pour-over 1.4-2.0 turns (42-60 clicks) - unverified.",
+"sources": [
+"https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "aeropress_filter",
+"roast": "dark",
+"process": "any",
+"dose_g": [
+11,
+13
+],
+"water_g": 200,
+"ratio": "1:15.4-1:18.2",
+"temp_c": [
+85,
+90
+],
+"time_s": 200,
+"bloom_s": 0,
+"steep_s": 120,
+"swirl_then_wait_s": 30,
+"pour_s": 10,
+"press_s": 30,
+"grind": {
+"opus": [
+6,
+7
+],
+"timemore_clicks": [
+44,
+56
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Hoffmann Ultimate: standard (not inverted) position, no rinse, pour 200 g, plunger 1 cm in, wait 2:00, swirl, wait 0:30, press ~30 s; 99 C for light; aeroprecipe gives 90-95 C medium, 85-90 C dark; dose 12-13 g suggested for medium/dark (secondary source). Suits thin/clean preference. Flow Control cap: same recipe, no inversion needed. Grind: AeroPress says Opus 'middle of pour-over range' (Opus range per HCG 2-8.75 AeroPress); finer for light, coarser for dark (PDG). Timemore ESP Pro clicks derived from manufacturer pour-over 1.4-2.0 turns (42-60 clicks) - unverified.",
+"sources": [
+"https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "aeropress_espresso",
+"roast": "light",
+"process": "any",
+"dose_g": [
+15,
+20
+],
+"water_g": [
+50,
+60
+],
+"ratio": "1:3-1:3.5",
+"temp_c": [
+96,
+100
+],
+"time_s": [
+30,
+90
+],
+"steep_s": [
+0,
+60
+],
+"press_s": "press until bed (FC cap) / until hiss",
+"grind": {
+"opus": [
+3,
+4.5
+],
+"timemore_clicks": [
+30,
+40
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Sources: HCG 20 g/60 g 100 C 30 s total, stir 3-4x, press hard; AeroPress Flow Control official: 15 g fine dark roast, ~50 g at 99 C, stir 20x, 1 min, press to bed. Range spans both. Flow Control cap or inverted prevents drip-through during steep. Dark-roast cooler temp is extrapolated from PDG/aeroprecipe roast rules. Grind 'between medium-fine and espresso' (AeroPress FAQ); numbers interpolated - weak.",
+"sources": [
+"https://honestcoffeeguide.com/brew-recipes/aeropress-espresso/",
+"https://aeropress.com/pages/aeropress-flow-control-filter-cap-recipes-site",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "aeropress_espresso",
+"roast": "medium",
+"process": "any",
+"dose_g": [
+15,
+20
+],
+"water_g": [
+50,
+60
+],
+"ratio": "1:3-1:3.5",
+"temp_c": [
+92,
+99
+],
+"time_s": [
+30,
+90
+],
+"steep_s": [
+0,
+60
+],
+"press_s": "press until bed (FC cap) / until hiss",
+"grind": {
+"opus": [
+3,
+4.5
+],
+"timemore_clicks": [
+30,
+40
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Sources: HCG 20 g/60 g 100 C 30 s total, stir 3-4x, press hard; AeroPress Flow Control official: 15 g fine dark roast, ~50 g at 99 C, stir 20x, 1 min, press to bed. Range spans both. Flow Control cap or inverted prevents drip-through during steep. Dark-roast cooler temp is extrapolated from PDG/aeroprecipe roast rules. Grind 'between medium-fine and espresso' (AeroPress FAQ); numbers interpolated - weak.",
+"sources": [
+"https://honestcoffeeguide.com/brew-recipes/aeropress-espresso/",
+"https://aeropress.com/pages/aeropress-flow-control-filter-cap-recipes-site",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "aeropress_espresso",
+"roast": "dark",
+"process": "any",
+"dose_g": [
+15,
+20
+],
+"water_g": [
+50,
+60
+],
+"ratio": "1:3-1:3.5",
+"temp_c": [
+85,
+92
+],
+"time_s": [
+30,
+90
+],
+"steep_s": [
+0,
+60
+],
+"press_s": "press until bed (FC cap) / until hiss",
+"grind": {
+"opus": [
+3,
+4.5
+],
+"timemore_clicks": [
+30,
+40
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Sources: HCG 20 g/60 g 100 C 30 s total, stir 3-4x, press hard; AeroPress Flow Control official: 15 g fine dark roast, ~50 g at 99 C, stir 20x, 1 min, press to bed. Range spans both. Flow Control cap or inverted prevents drip-through during steep. Dark-roast cooler temp is extrapolated from PDG/aeroprecipe roast rules. Grind 'between medium-fine and espresso' (AeroPress FAQ); numbers interpolated - weak.",
+"sources": [
+"https://honestcoffeeguide.com/brew-recipes/aeropress-espresso/",
+"https://aeropress.com/pages/aeropress-flow-control-filter-cap-recipes-site",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "batch",
+"roast": "light",
+"process": "any",
+"dose_g_per_l": [
+55,
+60
+],
+"ratio": "1:16.7-1:18 (55-60 g/L)",
+"temp_c": "machine-controlled (Moccamaster)",
+"time_s": "machine-controlled",
+"grind": {
+"hario_clicks": [
+8,
+11
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Moccamaster: 55-60 g/L, medium-coarse 500-800 um, time/temp fixed by machine. SCG: ~60 g/L (1:16); use 1:17-1:18 for lighter cups (user preference -> start 55 g/L). Use small-batch setting for under half carafe. Hario: HCG filter machine 3-12 clicks from zero; AeroPress FAQ puts Mini-Slim AeroPress at 5-8, so medium-coarse drip is set coarser - interpolated, weak. Darker roast coarser (PDG).",
+"sources": [
+"https://us.moccamaster.com/blogs/blog/how-to-make-a-perfect-cup-of-coffee-with-a-moccamaster",
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker",
+"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "batch",
+"roast": "medium",
+"process": "any",
+"dose_g_per_l": [
+55,
+60
+],
+"ratio": "1:16.7-1:18",
+"temp_c": "machine-controlled (Moccamaster)",
+"time_s": "machine-controlled",
+"grind": {
+"hario_clicks": [
+9,
+12
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Moccamaster: 55-60 g/L, medium-coarse 500-800 um, time/temp fixed by machine. SCG: ~60 g/L (1:16); use 1:17-1:18 for lighter cups (user preference -> start 55 g/L). Use small-batch setting for under half carafe. Hario: HCG filter machine 3-12 clicks from zero; AeroPress FAQ puts Mini-Slim AeroPress at 5-8, so medium-coarse drip is set coarser - interpolated, weak. Darker roast coarser (PDG).",
+"sources": [
+"https://us.moccamaster.com/blogs/blog/how-to-make-a-perfect-cup-of-coffee-with-a-moccamaster",
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker",
+"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+},
+{
+"method_variant": "batch",
+"roast": "dark",
+"process": "any",
+"dose_g_per_l": [
+55,
+58
+],
+"ratio": "1:17-1:18",
+"temp_c": "machine-controlled (Moccamaster)",
+"time_s": "machine-controlled",
+"grind": {
+"hario_clicks": [
+10,
+12
+],
+"status": "starting range, calibrate by taste"
+},
+"note": "Moccamaster: 55-60 g/L, medium-coarse 500-800 um, time/temp fixed by machine. SCG: ~60 g/L (1:16); use 1:17-1:18 for lighter cups (user preference -> start 55 g/L). Use small-batch setting for under half carafe. Hario: HCG filter machine 3-12 clicks from zero; AeroPress FAQ puts Mini-Slim AeroPress at 5-8, so medium-coarse drip is set coarser - interpolated, weak. Darker roast coarser (PDG).",
+"sources": [
+"https://us.moccamaster.com/blogs/blog/how-to-make-a-perfect-cup-of-coffee-with-a-moccamaster",
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker",
+"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings",
+"https://aeropress.com/faq/what-grind-size-should-i-use/",
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/"
+]
+}
+],
+"modifiers": [
+{
+"if": "light roast, dense/high-altitude (e.g. Ethiopia, Kenya, Colombia high grown)",
+"then": "hotter (+2-3 C or Dedica High) and finer (1 Opus step 0.25 / 2-3 Timemore clicks); longer espresso ratio 1:2.5",
+"sources": [
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/",
+"https://beanbox.com/blog/dial-in-espresso",
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://www.seattlecoffeegear.com/blogs/learning-center/coffee-growing-altitude"
+],
+"strength": "roast part sourced; altitude/density link weakly sourced (from search summary)"
+},
+{
+"if": "dark roast",
+"then": "cooler (Dedica Low, AeroPress 85-90 C) and coarser; shorter espresso ratio",
+"sources": [
+"https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/",
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685",
+"https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe",
+"https://beanbox.com/blog/dial-in-espresso"
+]
+},
+{
+"if": "natural / anaerobic / experimental process",
+"then": "start 1-2 C cooler and slightly coarser to tame funk/bitterness",
+"sources": [],
+"strength": "UNVERIFIED - no opened source addressed process; heuristic only"
+},
+{
+"if": "beans < 5 days off roast",
+"then": "expect channeling/gassiness in espresso; rest to 5-10 days",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso"
+]
+}
+],
+"corrections": {
+"espresso": [
+{
+"symptom": "too_sour",
+"fix": "finer by 1 Opus step (0.25) or 1-2 Timemore clicks; or raise Dedica level one step; or longer yield (+4 g)",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso",
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685"
+]
+},
+{
+"symptom": "too_bitter",
+"fix": "coarser by 1 Opus step (0.25) or 1-2 Timemore clicks; or lower Dedica level; or shorter yield (-4 g)",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso",
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685"
+]
+},
+{
+"symptom": "sour_and_bitter_or_channeling",
+"fix": "do not change grind; fix puck prep (distribution, level tamp), rest beans 5-10 days",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso"
+]
+},
+{
+"symptom": "fast_shot_under_20s",
+"fix": "finer by 1 step/notch, keep dose and yield fixed",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso"
+]
+},
+{
+"symptom": "slow_shot_over_35s",
+"fix": "coarser by 1 step/notch; if portafilter splatters on removal grind one step coarser",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso",
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685"
+]
+},
+{
+"symptom": "too_weak_thin",
+"fix": "shorter ratio (yield -4 g) or +0.5-1 g dose",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso"
+]
+},
+{
+"symptom": "too_heavy_strong",
+"fix": "longer ratio (yield +4 g toward 1:2.5)",
+"sources": [
+"https://beanbox.com/blog/dial-in-espresso"
+]
+},
+{
+"symptom": "pressurized_basket_any",
+"fix": "grind has little effect; adjust temperature level and yield instead",
+"sources": [
+"https://kaffeemacher.ch/en/blog/delonghi-dedica-ec685"
+]
+}
+],
+"aeropress": [
+{
+"symptom": "too_sour",
+"fix": "steep +15-30 s, or finer 1 Opus step (0.25)/2 Timemore clicks, or +2-3 C",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-aeropress"
+]
+},
+{
+"symptom": "too_bitter",
+"fix": "steep -15-30 s, or coarser 1 Opus step/2 clicks, or -2-3 C; press gently ~30 s and stop at hiss",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-aeropress",
+"https://aeroprecipe.com/recipes/james-hoffmann-aeropress-recipe"
+]
+},
+{
+"symptom": "too_weak_thin",
+"fix": "+1-2 g dose, same water",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-aeropress"
+]
+},
+{
+"symptom": "too_heavy_strong",
+"fix": "dilute with hot water (bypass) or -1 g dose",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-aeropress"
+]
+}
+],
+"batch": [
+{
+"symptom": "too_sour",
+"fix": "finer by 1 Hario click; small-batch setting if < half carafe",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker"
+]
+},
+{
+"symptom": "too_bitter",
+"fix": "coarser by 1 Hario click; remove from hot plate early; descale/clean",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker"
+]
+},
+{
+"symptom": "too_weak_thin",
+"fix": "+5 g/L dose (toward 60 g/L, 1:16)",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker",
+"https://us.moccamaster.com/blogs/blog/how-to-make-a-perfect-cup-of-coffee-with-a-moccamaster"
+]
+},
+{
+"symptom": "too_heavy_strong",
+"fix": "-5 g/L dose (toward 1:17-1:18)",
+"sources": [
+"https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker",
+"https://us.moccamaster.com/blogs/blog/how-to-make-a-perfect-cup-of-coffee-with-a-moccamaster"
+]
+}
+],
+"step_sizes_note": "Exact step magnitudes (1 Opus step, 2 clicks, 2-3 C, 4 g) are app conventions; sources only say 'a little', '15-30 s', 'one notch', 'a few degrees'."
+},
+"grinder_scales": {
+"fellow_opus": {
+"scale": "main dial 1-11 with inner ring sub-steps; 41 steps (0.25 each) per user; range ~230-1160 um (HCG)",
+"one_step": "0.25 on dial; um per step not verified",
+"method_ranges": {
+"espresso": [
+1,
+2.5
+],
+"aeropress": [
+2,
+8.75
+],
+"filter_machine": [
+2,
+8
+]
+},
+"sources": [
+"https://honestcoffeeguide.com/fellow-opus-grind-settings",
+"https://baristalife.co/blogs/blog/fellow-opus-espresso-grind-setting"
+],
+"flags": [
+"41-step count and 0.25 increments not confirmed from an opened Fellow page",
+"zero-point calibration varies unit to unit"
+]
+},
+"timemore_c3_esp_pro": {
+"scale": "30 clicks per rotation, 0.0233 mm/click (manufacturer listing per search)",
+"manufacturer_ranges_turns": {
+"espresso": [
+0.8,
+1.1
+],
+"pour_over": [
+1.4,
+2.0
+],
+"french_press": [
+2.0,
+2.3
+]
+},
+"clicks": {
+"espresso": [
+24,
+33
+],
+"pour_over": [
+42,
+60
+]
+},
+"hcg_notation": "turn.number.click e.g. 0.5.2; HCG espresso 0.5.2-1.1.0, AeroPress 0.9.2-2.8.1",
+"sources": [
+"https://honestcoffeeguide.com/timemore-c3-esp-pro-grind-settings",
+"https://eightouncecoffee.ca/products/timemore-chestnut-c3-esp-pro-grinder"
+],
+"flags": [
+"UNVERIFIED: dial shows 10 numbers x 3 clicks; HCG does not state clicks per number",
+"HCG ranges very wide, likely mixing ESP and non-ESP data",
+"manufacturer page values came via search summary, manual PDF fetch blocked (403)"
+]
+},
+"hario_mini_slim_plus": {
+"scale": "integer clicks from burrs touching (zero), clockwise finer",
+"method_ranges_clicks": {
+"espresso": [
+1,
+3
+],
+"aeropress": [
+3,
+13
+],
+"pour_over": [
+5,
+12
+],
+"filter_machine": [
+3,
+12
+]
+},
+"aeropress_official": [
+5,
+8
+],
+"sources": [
+"https://honestcoffeeguide.com/hario-mini-mill-slim-grind-settings",
+"https://aeropress.com/faq/what-grind-size-should-i-use/"
+],
+"flags": [
+"HCG table is for Mini Mill Slim (likely same burr set); ceramic burrs wobble at coarse settings, consistency poor - unverified detail"
+]
+}
+},
+"weak_flags": [
+"dedica_pressurized grind values",
+"aeropress_espresso grind values and dark temp",
+"timemore_clicks for aeropress (derived)",
+"hario batch clicks (interpolated)",
+"natural process modifier (no source)",
+"altitude modifier",
+"per-roast espresso grind split"
+]
+}

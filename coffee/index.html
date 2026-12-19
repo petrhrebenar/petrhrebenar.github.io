@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Káva</title>
+<style>
+@font-face{font-family:"Latin Modern Roman";src:url("../fonts/lmroman10-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("../fonts/lmroman10-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Latin Modern Roman";src:url("../fonts/lmroman10-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--bg:#fff;--card:#fff;--ink:#000;--muted:#555;--line:#000;--rule:#c8c8c8;--accent:#2f5d8a;--accent-soft:#eef3f8;--warm:#b0592d;--warm-soft:#f8ede6;--late:#b3261e;--ok:#2e7d4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Latin Modern Roman","Computer Modern Serif",Georgia,serif}
+.wrap,.top{max-width:860px;margin:0 auto;padding-left:14px;padding-right:14px}
+.wrap{padding-top:18px;padding-bottom:80px}
+header{border-bottom:1px solid var(--ink)}
+.top{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding-top:12px;padding-bottom:10px}
+h1{font-size:22px;margin:0;flex:1}
+h2{font-size:20px;margin:26px 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+.status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--ok)}.dot.busy{background:var(--warm)}.dot.off{background:var(--late)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--card);border:1px solid var(--line);padding:7px 12px;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:3px 9px;min-height:30px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:default}
+.banner{background:var(--accent-soft);border:1px solid var(--accent);padding:9px 12px;font-size:14px;margin-bottom:14px}
+.banner a{color:var(--accent);cursor:pointer;text-decoration:underline}
+nav.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);padding:6px 14px;cursor:pointer;min-height:38px}
+.tab.on{background:var(--ink);color:var(--bg)}
+.card{border:1px solid var(--line);padding:14px;margin:0 0 12px;background:var(--card)}
+.card.soft{background:var(--accent-soft);border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 10px}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 130px}
+.f>label,.lbl{font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:8px;border-radius:0;min-height:40px}
+textarea{min-height:60px;resize:vertical}
+.seg{display:inline-flex;border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 12px;cursor:pointer;min-height:38px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}.small{font-size:13px}
+.empty{padding:14px;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--rule);padding:0 6px;font-size:13px;margin-right:4px}
+.chip.warm{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+.chip.ok{background:#e9f4ee;color:var(--ok);border-color:var(--ok)}
+.rec{display:grid;grid-template-columns:1fr;gap:8px}
+.rec .r{border:1px solid var(--rule);padding:9px 11px;background:var(--bg)}
+.rec .r b{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.timer{text-align:center}
+#tdisp{font-size:56px;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1;margin:4px 0 10px}
+.timer .row{justify-content:center}
+.timer .btn{min-width:110px;min-height:46px;font-size:18px}
+.laps{font-size:14px;color:var(--muted);margin-top:4px}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.rate .nm{width:104px;font-size:14px}
+.rate .end{font-size:12px;color:var(--muted)}
+.stars button{font-size:24px;line-height:1;border:0;background:none;cursor:pointer;color:var(--rule);padding:2px 3px}
+.stars button.on{color:var(--warm)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--rule);padding:4px 7px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tblwrap{overflow-x:auto}
+details>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:6px}
+.brew h3{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.brew .meta{font-size:14px;color:var(--muted);margin:2px 0}
+.sugg{margin:6px 0 0;padding:6px 10px;background:var(--warm-soft);border-left:3px solid var(--warm);font-size:15px}
+.sugg div+div{margin-top:3px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+.overlay.show{display:flex}
+.panel{background:var(--card);border:1px solid var(--ink);padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:9px;max-height:92vh;overflow:auto}
+.panel .err{color:var(--late);font-size:14px;min-height:18px}
+.panel .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;z-index:20}
+.toast.show{opacity:1}
+svg.diag{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+@media (min-width:640px){.rec{grid-template-columns:1fr 1fr}.rec .r.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1 id="title"></h1>
+  <span class="status"><span class="dot" id="dot"></span><span id="statusTxt"></span></span>
+  <button class="btn sm" id="langBtn"></button>
+  <button class="btn sm" id="lockBtn"></button>
+  <button class="btn sm" id="setBtn"></button>
+</div></header>
+<div class="wrap">
+  <div class="banner" id="demoBanner" hidden><span data-i="demo"></span> <a id="demoConnect" data-i="connect"></a></div>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="v-brew"></section>
+  <section id="v-log" hidden></section>
+  <section id="v-beans" hidden></section>
+  <section id="v-guide" hidden></section>
+</div>
+
+<div class="overlay" id="settings"><div class="panel">
+  <h3 data-i="setTitle"></h3>
+  <div class="f"><label for="sRepo" data-i="repoLbl"></label><input id="sRepo" type="text" placeholder="owner/repo" autocapitalize="off" autocorrect="off"></div>
+  <div class="f"><label for="sTok" data-i="tokLbl"></label><input id="sTok" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+  <small class="muted" data-i="tokHelp"></small>
+  <div class="acts"><button class="btn" id="sOff" data-i="disconnect"></button><button class="btn" id="sCancel" data-i="close"></button><button class="btn primary" id="sSave" data-i="saveLoad"></button></div>
+</div></div>
+
+<div class="overlay" id="pass"><form class="panel" id="passForm" autocomplete="off">
+  <h3 id="passTitle"></h3>
+  <small class="muted" id="passHelp"></small>
+  <div class="f"><label for="pw1" data-i="phrase"></label><input id="pw1" type="password" autocomplete="off"></div>
+  <div class="f" id="pw2Row"><label for="pw2" data-i="phrase2"></label><input id="pw2" type="password" autocomplete="off"></div>
+  <div class="err" id="passErr"></div>
+  <div class="acts"><button class="btn" type="button" id="passCancel" data-i="cancel"></button><button class="btn primary" type="submit" id="passOk"></button></div>
+</form></div>
+
+<div class="overlay" id="rateOv"><div class="panel" id="ratePanel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ i18n ============ */
+const I18N={
+cs:{title:"Káva",lock:"Zamknout",demo:"Ukázková data, nic se neukládá.",connect:"Připojit repozitář",setTitle:"Připojení k datům",repoLbl:"Repozitář (vlastník/název)",tokLbl:"GitHub token",tokHelp:"Fine-grained token jen pro tento repozitář, Contents: Read and write. Uložen jen v tomto prohlížeči.",disconnect:"Odpojit",close:"Zavřít",cancel:"Zrušit",saveLoad:"Uložit a načíst",settings:"Nastavení",
+phrase:"Fráze",phrase2:"Fráze znovu",unlockT:"Odemknout data",unlockH:"Zadej frázi, kterou jsou data zašifrována.",setupT:"Vytvořit frázi",setupH:"Data se v prohlížeči zašifrují touto frází, na GitHub jde jen nečitelný text. Pokud ji zapomeneš, data nelze obnovit.",unlock:"Odemknout",create:"Vytvořit",wrong:"Špatná fráze.",mismatch:"Fráze se neshodují.",short:"Fráze je příliš krátká (min. 8 znaků).",
+brew:"Příprava",log:"Historie",beans:"Zrna",guide:"Návod",
+stSync:"Synchronizováno",stBusy:"Ukládám…",stOff:"Uloženo jen v zařízení, odešle se později",stLocked:"Zamčeno",stDemo:"Demo",
+noBeans:"Nejdřív přidej zrna.",addBeans:"Přidat zrna",bean:"Zrna",repeat:"Opakovat poslední",method:"Metoda",
+m_aero:"AeroPress",m_dedica:"Dedica",m_batch:"Mocha Master",m_v60:"V60",
+f_style:"Styl",f_cap:"Víčko",f_inv:"Obrácená poloha",f_temp:"Teplota vody",f_water:"Voda",f_waterml:"Voda",f_bloom:"Bloom (voda)",f_pf:"Portafilter",f_dtemp:"Teplota (Dedica)",f_yield:"Výtěžek (ven)",
+o_esp:"Espresso-styl",o_flt:"Filtr",o_flow:"Flow Control",o_std:"Standardní",o_stock:"Se dnem",o_bottomless:"Bezedný",o_low:"Nízká",o_medium:"Střední",o_high:"Vysoká",
+grinder:"Mlýnek",g_opus:"Fellow Opus",g_timemore:"Timemore C3 ESP Pro",g_hario:"Hario Mini Slim Plus",grind:"Hrubost",turns:"otáčky",numLbl:"číslo",clicks:"kliky",total:"celkem",klik:"klik",
+whole:"Dávka před mletím",ground:"Dávka po mletí",time:"Čas (s)",timer:"Stopky",start:"Start",stop:"Stop",reset:"Reset",lap:"Dílčí čas",
+l_bloom:"Konec bloom",l_pour:"Konec nalévání",l_press:"Začátek stlačení",
+rating:"Hodnocení (můžeš doplnit později)",overall:"Celkově",bitter:"Hořkost",sour:"Kyselost",body:"Tělo",none:"žádná",much:"moc",thin:"tenké",heavy:"těžké",note:"Poznámka",save:"Uložit přípravu",saved:"Uloženo.",
+recT:"Doporučení",recRule:"Obecné pravidlo",recBest:"Tvoje nejlepší podobná",recLast:"Tvoje poslední podobná",recNone:"Zatím nic podobného.",recNoRule:"Pro tuto kombinaci nemám pravidlo.",use:"Použít",
+age:"dní od pražení",ageNew:"Čerstvé, pro espresso počkej (stabilita po ~7 dnech).",ageOld:"Stará zrna, čekej plošší chuť.",
+logEmpty:"Zatím žádné přípravy.",rate:"Hodnotit",edit:"Upravit",del:"Smazat",confirmDel:"Opravdu smazat?",again:"Znovu",
+sg:"Co příště",s_coarser:"Mlít hrubě: posun {n} ({u}).",s_finer:"Mlít jemněji: posun {n} ({u}).",s_tempdown:"Snížit teplotu (o 2 °C, u Dediky o stupeň níž).",s_tempup:"Zvýšit teplotu (o 2 °C, u Dediky o stupeň výš).",s_shorter:"Zkrátit čas extrakce.",s_longer:"Prodloužit čas extrakce.",s_muddy:"Hořké i kyselé: nerovnoměrná extrakce. Měň jen jednu věc, zkontroluj čerstvost mletí a (u espressa) rozdělení kávy v koši.",s_lighter:"Chceš tenčí tělo: přidej asi 10 % vody nebo mlít hrubě: posun {n} ({u}).",s_ratio:"Na espresso: prodluž výtěžek asi o 10 %.",s_thin:"Slabé a nezajímavé: mlít jemněji: posun {n} ({u}) nebo přidat dávku.",s_good:"Povedlo se, zapamatováno jako vzor.",
+u_opus:"kroky Opusu",u_timemore:"kliky",u_hario:"kliky",
+addBean:"Přidat zrna",editBean:"Upravit zrna",roastery:"Pražírna",beanName:"Název",origin:"Země / oblast",variety:"Odrůda",altitude:"Nadmořská výška",process:"Zpracování",roastLvl:"Pražení",usage:"Určení",roastDate:"Datum pražení",buyDate:"Datum nákupu",price:"Cena (Kč)",grams:"Balení (g)",tastingNotes:"Chuťové noty z obalu",
+p_washed:"Washed",p_natural:"Natural",p_honey:"Honey",p_other:"Anaerobní / jiné",r_light:"Světlé",r_medium:"Střední",r_dark:"Tmavé",us_esp:"Espresso",us_flt:"Filtr",us_omni:"Omni",
+archive:"Archivovat",unarchive:"Obnovit",showArch:"Zobrazit archiv",per100:"Kč/100 g",avg:"průměr",brews:"příprav",
+guideRules:"Startovní pravidla",guideScale:"Škály mlýnků",guideHario:"Hario: směr",harioTxt:"Počítej kliky od úplně zavřeno (žernovy se dotýkají). Po směru hodin = jemněji, proti směru = hrubě. Ověř na svém mlýnku.",hCw:"po směru = jemněji",hCcw:"proti směru = hrubě",hZero:"0 = zavřeno",
+backup:"Stáhnout zašifrovanou zálohu",exportCsv:"Export příprav (CSV)",loadErr:"Nelze načíst: ",badTok:"Neplatný token",noRepo:"Repozitář nenalezen nebo token nemá přístup",lost:"Fráze nelze obnovit.",
+},
+en:{title:"Coffee",lock:"Lock",demo:"Sample data, nothing is saved.",connect:"Connect repository",setTitle:"Connect to data",repoLbl:"Repository (owner/name)",tokLbl:"GitHub token",tokHelp:"Fine-grained token for this repository only, Contents: Read and write. Stored only in this browser.",disconnect:"Disconnect",close:"Close",cancel:"Cancel",saveLoad:"Save and load",settings:"Settings",
+phrase:"Passphrase",phrase2:"Passphrase again",unlockT:"Unlock data",unlockH:"Enter the passphrase the data is encrypted with.",setupT:"Create a passphrase",setupH:"Data is encrypted in the browser with this passphrase; only unreadable text goes to GitHub. If you forget it, the data cannot be recovered.",unlock:"Unlock",create:"Create",wrong:"Wrong passphrase.",mismatch:"Passphrases do not match.",short:"Passphrase too short (min. 8 characters).",
+brew:"Brew",log:"History",beans:"Beans",guide:"Guide",
+stSync:"Synced",stBusy:"Saving…",stOff:"Saved on this device only, will upload later",stLocked:"Locked",stDemo:"Demo",
+noBeans:"Add some beans first.",addBeans:"Add beans",bean:"Beans",repeat:"Repeat last",method:"Method",
+m_aero:"AeroPress",m_dedica:"Dedica",m_batch:"Mocha Master",m_v60:"V60",
+f_style:"Style",f_cap:"Cap",f_inv:"Inverted",f_temp:"Water temperature",f_water:"Water",f_waterml:"Water",f_bloom:"Bloom (water)",f_pf:"Portafilter",f_dtemp:"Temperature (Dedica)",f_yield:"Yield (out)",
+o_esp:"Espresso-style",o_flt:"Filter",o_flow:"Flow Control",o_std:"Standard",o_stock:"Stock",o_bottomless:"Bottomless",o_low:"Low",o_medium:"Medium",o_high:"High",
+grinder:"Grinder",g_opus:"Fellow Opus",g_timemore:"Timemore C3 ESP Pro",g_hario:"Hario Mini Slim Plus",grind:"Grind size",turns:"turns",numLbl:"number",clicks:"clicks",total:"total",klik:"clicks",
+whole:"Dose before grinding",ground:"Dose after grinding",time:"Time (s)",timer:"Timer",start:"Start",stop:"Stop",reset:"Reset",lap:"Lap",
+l_bloom:"Bloom end",l_pour:"Pour end",l_press:"Press start",
+rating:"Rating (can be added later)",overall:"Overall",bitter:"Bitterness",sour:"Sourness",body:"Body",none:"none",much:"too much",thin:"thin",heavy:"heavy",note:"Note",save:"Save brew",saved:"Saved.",
+recT:"Recommendation",recRule:"General rule",recBest:"Your best similar",recLast:"Your last similar",recNone:"Nothing similar yet.",recNoRule:"No rule for this combination.",use:"Use",
+age:"days since roast",ageNew:"Very fresh, for espresso wait (stable after ~7 days).",ageOld:"Old beans, expect flatter flavour.",
+logEmpty:"No brews yet.",rate:"Rate",edit:"Edit",del:"Delete",confirmDel:"Really delete?",again:"Again",
+sg:"Next time",s_coarser:"Grind coarser by {n} {u}.",s_finer:"Grind finer by {n} {u}.",s_tempdown:"Lower temperature (by 2 °C, on Dedica one level down).",s_tempup:"Raise temperature (by 2 °C, on Dedica one level up).",s_shorter:"Shorten extraction time.",s_longer:"Lengthen extraction time.",s_muddy:"Bitter and sour: uneven extraction. Change one thing only, check grind freshness and (espresso) distribution in the basket.",s_lighter:"You like thin body: add about 10% water or grind coarser by {n} {u}.",s_ratio:"For espresso: pull about 10% more yield.",s_thin:"Weak and dull: grind finer by {n} {u} or raise the dose.",s_good:"Nice, remembered as your reference.",
+u_opus:"step(s)",u_timemore:"click(s)",u_hario:"click(s)",
+addBean:"Add beans",editBean:"Edit beans",roastery:"Roastery",beanName:"Name",origin:"Country / region",variety:"Variety",altitude:"Altitude",process:"Process",roastLvl:"Roast",usage:"Intended for",roastDate:"Roast date",buyDate:"Purchase date",price:"Price (CZK)",grams:"Pack (g)",tastingNotes:"Tasting notes from bag",
+p_washed:"Washed",p_natural:"Natural",p_honey:"Honey",p_other:"Anaerobic / other",r_light:"Light",r_medium:"Medium",r_dark:"Dark",us_esp:"Espresso",us_flt:"Filter",us_omni:"Omni",
+archive:"Archive",unarchive:"Restore",showArch:"Show archive",per100:"CZK/100 g",avg:"avg",brews:"brews",
+guideRules:"Starter rules",guideScale:"Grinder scales",guideHario:"Hario: direction",harioTxt:"Count clicks from fully closed (burrs touching). Clockwise = finer, counter-clockwise = coarser. Verify on your grinder.",hCw:"clockwise = finer",hCcw:"counter-clockwise = coarser",hZero:"0 = closed",
+backup:"Download encrypted backup",exportCsv:"Export brews (CSV)",loadErr:"Could not load: ",badTok:"Invalid token",noRepo:"Repository not found or token has no access",lost:"The passphrase cannot be recovered."
+}};
+let LANG=(()=>{try{return localStorage.getItem("cf.lang")||"cs"}catch(e){return"cs"}})();
+const t=(k,p)=>{let s=(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;if(p)for(const[a,b]of Object.entries(p))s=s.replace("{"+a+"}",b);return s};
+
+/* ============ helpers ============ */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="value")e.value=v;else if(v!==undefined&&v!==null&&v!==false)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+const num=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:null};
+const r1=n=>Math.round(n*10)/10;
+const fmtT=s=>{if(s==null)return"";const m=Math.floor(s/60),x=s-m*60;return m+":"+(x<10?"0":"")+x.toFixed(0)};
+const fmtDT=ts=>new Date(ts).toLocaleString(LANG==="cs"?"cs-CZ":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const daysBetween=(iso,ts)=>iso?Math.floor((new Date(ts)-new Date(iso+"T00:00"))/864e5):null;
+let toastT;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),3200)}
+
+/* ============ crypto (AES-GCM, PBKDF2-SHA256) ============ */
+/*CRYPTO-START*/
+const ITER=600000;
+const _enc=new TextEncoder(),_dec=new TextDecoder();
+const toB64=u=>{let r="";for(let i=0;i<u.length;i+=32768)r+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(r)};
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pass,salt,iter){const km=await crypto.subtle.importKey("raw",_enc.encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function encryptData(obj,key,salt,iter){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,_enc.encode(JSON.stringify(obj))));return{v:1,kdf:"PBKDF2-SHA256",iter,salt:toB64(salt),iv:toB64(iv),ct:toB64(ct)}}
+async function decryptBlob(blob,key){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(blob.iv)},key,fromB64(blob.ct));return JSON.parse(_dec.decode(pt))}
+/*CRYPTO-END*/
+
+/* ============ key cache (IndexedDB, non-extractable CryptoKey) ============ */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("cf",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbGet(k){try{const db=await idb();return await new Promise((res,rej)=>{const q=db.transaction("k").objectStore("k").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+async function idbSet(k,v){try{const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction("k","readwrite");v==null?tx.objectStore("k").delete(k):tx.objectStore("k").put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){}}
+
+/* ============ GitHub backend ============ */
+function githubBackend(repo,token){
+  const enc=p=>p.split("/").map(encodeURIComponent).join("/");
+  const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+  const b64e=s=>toB64(new TextEncoder().encode(s));
+  let branch="main";
+  async function api(path,opt={}){
+    const r=await fetch("https://api.github.com/repos/"+repo+path,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
+    if(!r.ok){const e=new Error("GitHub "+r.status);e.status=r.status;throw e}
+    return r.json();
+  }
+  return{
+    async init(){const i=await api("");branch=i.default_branch||"main"},
+    async get(path){try{const r=await api("/contents/"+enc(path)+"?ref="+encodeURIComponent(branch));return{content:b64d(r.content),sha:r.sha}}catch(e){if(e.status===404)return{content:"",sha:null};throw e}},
+    async put(path,content,sha,msg){const body={message:msg,content:b64e(content),branch};if(sha)body.sha=sha;const r=await api("/contents/"+enc(path),{method:"PUT",body:JSON.stringify(body)});return r.content.sha}
+  };
+}
+
+/* ============ state, persistence ============ */
+const state={data:null,key:null,salt:null,iter:ITER,sha:null,gh:null,demo:false};
+const emptyData=()=>({v:1,beans:[],brews:[]});
+let RULES=null;
+function setStatus(s){const m={on:["on","stSync"],busy:["busy","stBusy"],off:["off","stOff"],locked:["off","stLocked"],demo:["","stDemo"]}[s];$("dot").className="dot "+m[0];$("statusTxt").textContent=t(m[1]);state.status=s}
+const readLocal=()=>{try{return JSON.parse(store.get("cf.local")||"null")}catch(e){return null}};
+const saveLocal=(blob,dirty)=>store.set("cf.local",JSON.stringify({blob,dirty}));
+function merge(a,b){const out={v:1};for(const k of["beans","brews"]){const m=new Map();for(const x of[...(a[k]||[]),...(b[k]||[])]){const o=m.get(x.id);if(!o||(x.upd||0)>=(o.upd||0))m.set(x.id,x)}out[k]=[...m.values()]}return out}
+function askPass(setup,err){return new Promise(res=>{
+  $("passTitle").textContent=t(setup?"setupT":"unlockT");$("passHelp").textContent=t(setup?"setupH":"unlockH");$("passOk").textContent=t(setup?"create":"unlock");
+  $("pw2Row").hidden=!setup;$("pw1").value="";$("pw2").value="";$("passErr").textContent=err||"";
+  $("pass").classList.add("show");setTimeout(()=>$("pw1").focus(),60);
+  const done=v=>{$("pass").classList.remove("show");$("passForm").onsubmit=null;$("passCancel").onclick=null;res(v)};
+  $("passForm").onsubmit=e=>{e.preventDefault();const p=$("pw1").value;if(!p)return;if(setup){if(p.length<8){$("passErr").textContent=t("short");return}if(p!==$("pw2").value){$("passErr").textContent=t("mismatch");return}}done(p)};
+  $("passCancel").onclick=()=>done(null);
+})}
+async function unlock(blob){
+  state.salt=fromB64(blob.salt);state.iter=blob.iter||ITER;
+  const c=await idbGet("key");
+  if(c&&c.salt===blob.salt){try{state.data=await decryptBlob(blob,c.key);state.key=c.key;return true}catch(e){await idbSet("key",null)}}
+  let err="";
+  for(;;){const pass=await askPass(false,err);if(!pass)return false;
+    const k=await deriveKey(pass,state.salt,state.iter);
+    try{state.data=await decryptBlob(blob,k);state.key=k;await idbSet("key",{salt:blob.salt,key:k});return true}catch(e){err=t("wrong")}}
+}
+async function loadLocal(){const loc=readLocal();if(!loc)return false;const c=await idbGet("key");if(!c||c.salt!==loc.blob.salt)return false;try{state.data=await decryptBlob(loc.blob,c.key);state.key=c.key;state.salt=fromB64(c.salt);state.iter=loc.blob.iter||ITER;state.sha=null;return true}catch(e){return false}}
+let loading=false;
+async function load(){
+  if(loading)return;loading=true;
+  try{
+    const repo=store.get("cf.repo"),tok=store.get("cf.token");
+    if(!repo||!tok){startDemo();return}
+    state.demo=false;$("demoBanner").hidden=true;setStatus("busy");
+    state.gh=githubBackend(repo,tok);
+    let remote;
+    try{await state.gh.init();remote=await state.gh.get("data.enc.json")}
+    catch(e){
+      if(e.status===401||e.status===403){toast(t("badTok"));setStatus("off");return}
+      if(e.status===404){toast(t("noRepo"));setStatus("off");return}
+      if(await loadLocal()){setStatus("off");go(view);return}
+      toast(t("loadErr")+e.message);setStatus("off");return;
+    }
+    state.sha=remote.sha;
+    if(!remote.content){
+      const pass=await askPass(true);if(!pass){setStatus("locked");return}
+      state.salt=crypto.getRandomValues(new Uint8Array(16));state.iter=ITER;state.key=await deriveKey(pass,state.salt,ITER);
+      await idbSet("key",{salt:toB64(state.salt),key:state.key});
+      state.data=emptyData();await persist();go(view);return;
+    }
+    const blob=JSON.parse(remote.content);
+    if(!(await unlock(blob))){setStatus("locked");return}
+    const loc=readLocal();
+    if(loc&&loc.dirty&&loc.blob.salt===blob.salt){try{const ld=await decryptBlob(loc.blob,state.key);state.data=merge(state.data,ld);await persist()}catch(e){}}
+    else saveLocal(blob,false);
+    setStatus("on");go(view);
+  }finally{loading=false}
+}
+async function persist(){
+  if(state.demo){go(view);return}
+  setStatus("busy");
+  let blob=await encryptData(state.data,state.key,state.salt,state.iter);
+  saveLocal(blob,true);
+  for(let i=0;i<3;i++){
+    try{state.sha=await state.gh.put("data.enc.json",JSON.stringify(blob),state.sha,"Update data");saveLocal(blob,false);setStatus("on");return}
+    catch(e){
+      if(e.status===409||e.status===422){
+        try{const r=await state.gh.get("data.enc.json");state.sha=r.sha;if(r.content){const rd=await decryptBlob(JSON.parse(r.content),state.key);state.data=merge(rd,state.data)}blob=await encryptData(state.data,state.key,state.salt,state.iter);saveLocal(blob,true);continue}catch(e2){setStatus("off");return}
+      }
+      setStatus("off");return;
+    }
+  }
+  setStatus("off");
+}
+function lock(){state.key=null;state.data=null;idbSet("key",null).then(()=>{setStatus("locked");load()})}
+function startDemo(){
+  state.demo=true;$("demoBanner").hidden=false;setStatus("demo");
+  const now=Date.now(),D=864e5,iso=n=>new Date(now-n*D).toISOString().slice(0,10);
+  const b1={id:"d1",upd:now,roastery:"Sample Roasters",name:"Colombia Pink Bourbon",origin:"Colombia, Huila",process:"natural",roast:"light",usage:"flt",roastDate:iso(12),buyDate:iso(9),price:420,grams:250};
+  const b2={id:"d2",upd:now,roastery:"Demo Coffee Lab",name:"Brazil Espresso Blend",origin:"Brazil",process:"washed",roast:"medium",usage:"esp",roastDate:iso(20),buyDate:iso(15),price:310,grams:500};
+  state.data={v:1,beans:[b1,b2],brews:[
+   {id:"x1",upd:now,ts:now-3*D,beanId:"d1",age:9,method:"aero",style:"flt",cap:"std",inv:false,grinder:"opus",grind:5.5,whole:11,water:200,temp:95,bloomG:0,timeS:200,laps:{l_pour:10,l_press:150},rating:{o:4,b:2,s:3,y:2},note:"Čisté a lehké"},
+   {id:"x2",upd:now-D,ts:now-D,beanId:"d2",age:19,method:"dedica",pf:"stock",basket:"pressurized",dTemp:"medium",grinder:"opus",grind:2.25,whole:14,yieldG:28,timeS:26,laps:{},rating:{o:3,b:4,s:2,y:4},note:""}]};
+  go(view);
+}
+
+/* ============ rules ============ */
+const midv=x=>Array.isArray(x)?(x[0]+x[1])/2:(typeof x==="number"?x:null);
+const rng=x=>Array.isArray(x)?x[0]+"–"+x[1]:(x==null?"":String(x));
+const q25=n=>Math.round(n*4)/4;
+const TM={perTurn:30,perNum:3};
+function variantKey(m,d){if(m==="dedica")return"dedica_"+(d.pf==="bottomless"?"bottomless":"pressurized");if(m==="aero")return"aeropress_"+(d.style==="esp"?"espresso":"filter");if(m==="batch")return"batch";return null}
+function ruleFor(bean,m,d){const k=variantKey(m,d);if(!k||!RULES||!bean)return null;const rows=RULES.rows.filter(r=>r.method_variant===k);return rows.find(r=>r.roast===bean.roast&&r.process===bean.process)||rows.find(r=>r.roast===bean.roast&&r.process==="any")||null}
+function ruleToDraft(row,grinder){const o={},g=row.grind||{};
+  const dose=midv(row.dose_g);if(dose)o.whole=dose;
+  if(row.water_g!=null)o.water=Math.round(midv(row.water_g));
+  if(row.yield_g!=null)o.yieldG=Math.round(midv(row.yield_g));
+  if(row.temp_c!=null&&typeof row.temp_c!=="string")o.temp=Math.round(midv(row.temp_c));
+  if(row.dedica_level)o.dTemp=row.dedica_level;
+  if(grinder==="opus"&&g.opus)o.grind=q25(midv(g.opus));
+  if(grinder==="timemore"&&g.timemore_clicks)o.grind=Math.round(midv(g.timemore_clicks));
+  if(grinder==="hario"&&g.hario_clicks)o.grind=Math.round(midv(g.hario_clicks));
+  return o}
+function fmtGrind(g,v){if(v==null)return"";if(g==="timemore"){const T=Math.floor(v/TM.perTurn),N=Math.floor((v%TM.perTurn)/TM.perNum),C=v%TM.perNum;return T+"."+N+"."+C+" ("+v+")"}if(g==="hario")return v+" "+t("klik");return String(v)}
+function ruleText(row,grinder){const p=[],g=row.grind||{};
+  if(row.dose_g!=null)p.push(rng(row.dose_g)+" g");
+  if(row.dose_g_per_l!=null)p.push(rng(row.dose_g_per_l)+" g/l");
+  if(row.water_g!=null)p.push(t("f_water")+" "+rng(row.water_g)+" g");
+  if(row.yield_g!=null)p.push(t("f_yield")+" "+rng(row.yield_g)+" g");
+  if(row.temp_c&&typeof row.temp_c!=="string")p.push(rng(row.temp_c)+" °C");
+  if(row.dedica_level)p.push(t("o_"+row.dedica_level));
+  if(row.time_s&&typeof row.time_s!=="string")p.push(rng(row.time_s)+" s");
+  if(grinder==="opus"&&g.opus)p.push("Opus "+rng(g.opus));
+  if(grinder==="timemore"&&g.timemore_clicks)p.push("C3 "+rng(g.timemore_clicks)+" "+t("clicks"));
+  if(grinder==="hario"&&g.hario_clicks)p.push("Hario "+rng(g.hario_clicks)+" "+t("klik"));
+  return p.join(" · ")}
+
+/* ============ domain helpers ============ */
+const METHODS=["aero","dedica","batch","v60"];
+const LAPS={aero:["l_bloom","l_pour","l_press"],dedica:[],batch:[],v60:["l_bloom","l_pour"]};
+const DEF_GRINDER={aero:"opus",dedica:"opus",batch:"hario",v60:"opus"};
+const GRINDERS=["opus","timemore","hario"];
+const beans=()=>(state.data?state.data.beans:[]).filter(b=>!b.del);
+const activeBeans=()=>beans().filter(b=>!b.archived);
+const brewsAll=()=>(state.data?state.data.brews:[]).filter(b=>!b.del).sort((a,b)=>b.ts-a.ts);
+const beanById=id=>beans().find(b=>b.id===id);
+const beanLabel=b=>b.roastery+" – "+b.name;
+const avgRating=id=>{const r=brewsAll().filter(b=>b.beanId===id&&b.rating&&b.rating.o).map(b=>b.rating.o);return r.length?{v:r.reduce((a,b)=>a+b,0)/r.length,n:r.length}:null};
+const sameVariant=(a,b)=>a.method===b.method&&(a.method!=="aero"||(a.style||"flt")===(b.style||"flt"))&&(a.method!=="dedica"||(a.pf||"stock")===(b.pf||"stock"));
+function similar(bean,m,d){if(!bean)return[];return brewsAll().filter(b=>{const bb=beanById(b.beanId);return bb&&bb.roast===bean.roast&&bb.process===bean.process&&sameVariant(b,{method:m,style:d.style,pf:d.pf})})}
+const bestOf=l=>l.filter(b=>b.rating&&b.rating.o).sort((a,b)=>b.rating.o-a.rating.o||b.ts-a.ts)[0];
+function suggestFor(b){
+  const r=b.rating||{},out=[];if(!(r.o||r.b||r.s||r.y))return out;
+  const esp=b.method==="dedica"||(b.method==="aero"&&b.style==="esp");
+  const step=({opus:esp?0.25:0.5,timemore:esp?1:3,hario:esp?1:2})[b.grinder]||1,u=t("u_"+b.grinder),P={n:step,u};
+  if(r.b>=4&&r.s>=4)out.push(t("s_muddy"));
+  else if(r.b>=4){out.push(t("s_coarser",P),t("s_tempdown"),t("s_shorter"))}
+  else if(r.s>=4){out.push(t("s_finer",P),t("s_tempup"),t("s_longer"))}
+  if(r.y>=4&&b.method!=="dedica")out.push(t("s_lighter",P));
+  if(r.y>=4&&b.method==="dedica"&&(r.o||3)<=3)out.push(t("s_ratio"));
+  if(r.y!=null&&r.y<=1&&(r.o||5)<=2)out.push(t("s_thin",P));
+  if(r.o>=4&&!(r.b>=4)&&!(r.s>=4))out.push(t("s_good"));
+  return out}
+function brewSummary(b){const p=[];
+  if(b.method==="aero")p.push(t("o_"+(b.style||"flt")),t("o_"+(b.cap||"std")),b.inv?t("f_inv"):"");
+  if(b.method==="dedica")p.push(t("o_"+(b.pf||"stock")),b.dTemp?t("o_"+b.dTemp):"");
+  if(b.whole!=null)p.push(b.whole+(b.ground!=null?"/"+b.ground:"")+" g");
+  if(b.water!=null)p.push(b.water+(b.method==="batch"?" ml":" g"));
+  if(b.yieldG!=null)p.push("→ "+b.yieldG+" g");
+  if(b.temp!=null)p.push(b.temp+" °C");
+  if(b.bloomG)p.push("bloom "+b.bloomG+" g");
+  p.push(t("g_"+b.grinder)+" "+fmtGrind(b.grinder,b.grind));
+  if(b.timeS!=null)p.push(fmtT(b.timeS));
+  return p.filter(Boolean).join(" · ")}
+const stars=n=>n?"★".repeat(n)+"☆".repeat(5-n):"";
+
+/* ============ UI helpers ============ */
+let view="brew",draft=null,showArch=false,logFilter="";
+const sel=(opts,cur,on)=>el("select",{onchange:e=>on(e.target.value)},opts.map(([v,l])=>el("option",{value:v,...(v===cur?{selected:true}:{})},l)));
+const seg=(opts,cur,on,lf)=>el("span",{class:"seg"},opts.map(o=>el("button",{type:"button",class:o===cur?"on":"",onclick:()=>on(o)},lf(o))));
+function numIn(key,label,unit,step,obj,afterInput){const o=obj||draft;return el("div",{class:"f"},el("label",{},label+(unit?" ("+unit+")":"")),el("input",{type:"number",inputmode:"decimal",step:step||"any",value:o[key]??"",oninput:e=>{o[key]=num(e.target.value);afterInput&&afterInput()}}))}
+function go(v){view=v;for(const k of["brew","log","beans","guide"])$("v-"+k).hidden=k!==v;renderTabs();({brew:renderBrew,log:renderLog,beans:renderBeans,guide:renderGuide})[v]()}
+function renderTabs(){$("tabs").replaceChildren(...["brew","log","beans","guide"].map(k=>el("button",{class:"tab"+(k===view?" on":""),onclick:()=>go(k)},t(k))))}
+
+/* ---- draft ---- */
+function newDraft(method,beanId){return{method,beanId,grinder:DEF_GRINDER[method],style:"flt",cap:"std",inv:false,pf:"stock",dTemp:"medium",grind:null,whole:null,ground:null,water:null,yieldG:null,temp:null,bloomG:null,timeS:null,laps:{},rating:{},note:""}}
+const FILL=["whole","water","yieldG","temp","bloomG","dTemp","grind","grinder","style","cap","inv","pf"];
+function fillFrom(src){for(const k of FILL)if(src[k]!=null)draft[k]=src[k]}
+function clearNumbers(){for(const k of["whole","ground","water","yieldG","temp","bloomG","grind"])draft[k]=null}
+function autoPrefill(){const bean=beanById(draft.beanId);if(!bean)return;clearNumbers();
+  const sims=similar(bean,draft.method,draft),src=bestOf(sims)||sims[0];
+  if(src){const keep={style:draft.style,pf:draft.pf};fillFrom(src);draft.style=keep.style;draft.pf=keep.pf}
+  else{const row=ruleFor(bean,draft.method,draft);if(row)fillFrom(ruleToDraft(row,draft.grinder));else draft.grinder=DEF_GRINDER[draft.method]}}
+function prefillGrind(){const bean=beanById(draft.beanId);draft.grind=null;
+  const s=similar(bean,draft.method,draft).find(b=>b.grinder===draft.grinder&&b.grind!=null);
+  if(s){draft.grind=s.grind;return}
+  const row=ruleFor(bean,draft.method,draft);if(row){const o=ruleToDraft(row,draft.grinder);if(o.grind!=null)draft.grind=o.grind}}
+function repeatLast(){const l=brewsAll()[0];if(!l){return}const keep=draft;draft=newDraft(l.method,l.beanId);fillFrom(l);draft.dTemp=l.dTemp||draft.dTemp;draft.grinder=l.grinder;resetTimer();renderBrew()}
+
+/* ---- timer ---- */
+let timer=(()=>{try{return JSON.parse(store.get("cf.timer")||"null")}catch(e){return null}})(),tick=null,wake=null;
+const saveTimer=()=>store.set("cf.timer",timer?JSON.stringify(timer):null);
+const elapsed=()=>timer?((timer.stop||Date.now())-timer.start)/1000:0;
+async function takeWake(){try{if(navigator.wakeLock&&!wake)wake=await navigator.wakeLock.request("screen")}catch(e){}}
+function dropWake(){try{wake&&wake.release()}catch(e){}wake=null}
+function timerStart(){timer={start:Date.now(),laps:{},stop:null};saveTimer();takeWake();runTick();renderTimerBtns()}
+function timerLap(){if(!timer||timer.stop)return;const names=LAPS[draft.method],n=Object.keys(timer.laps).length;if(n>=names.length)return;timer.laps[names[n]]=r1(elapsed());saveTimer();renderTimerBtns()}
+function timerStop(){if(!timer||timer.stop)return;timer.stop=Date.now();saveTimer();draft.timeS=r1(elapsed());draft.laps={...timer.laps};clearInterval(tick);dropWake();paintTimer();const i=$("timeIn");if(i)i.value=draft.timeS;renderTimerBtns()}
+function resetTimer(){timer=null;saveTimer();clearInterval(tick);dropWake();draft&&(draft.laps={})}
+function runTick(){clearInterval(tick);tick=setInterval(paintTimer,100);paintTimer()}
+function paintTimer(){const d=$("tdisp");if(!d)return;const s=elapsed(),m=Math.floor(s/60);d.textContent=m+":"+(s-m*60<10?"0":"")+(s-m*60).toFixed(1)}
+function renderTimerBtns(){const b=$("tbtns");if(!b)return;const running=timer&&!timer.stop,names=LAPS[draft.method],n=timer?Object.keys(timer.laps).length:0;
+  b.replaceChildren(...[
+    running?el("button",{class:"btn primary",onclick:timerStop},t("stop")):el("button",{class:"btn primary",onclick:timerStart},t("start")),
+    names.length&&running?el("button",{class:"btn",disabled:n>=names.length,onclick:timerLap},n<names.length?t(names[n]):t("lap")):null,
+    timer?el("button",{class:"btn",onclick:()=>{resetTimer();draft.timeS=null;renderBrew()}},t("reset")):null].filter(Boolean));
+  const l=$("tlaps");if(l)l.textContent=timer?Object.entries(timer.laps).map(([k,v])=>t(k)+" "+fmtT(v)).join(" · "):""}
+
+/* ---- rating widgets ---- */
+function rateBlock(r,onchange){
+  const scale=(key,name,lo,hi)=>el("div",{class:"rate"},el("span",{class:"nm"},name),el("span",{class:"end"},lo),seg([1,2,3,4,5],r[key],v=>{r[key]=r[key]===v?null:v;onchange()},x=>String(x)),el("span",{class:"end"},hi));
+  return el("div",{},
+    el("div",{class:"rate"},el("span",{class:"nm"},t("overall")),el("span",{class:"stars"},[1,2,3,4,5].map(i=>el("button",{type:"button",class:r.o>=i?"on":"",onclick:()=>{r.o=r.o===i?null:i;onchange()}},"★")))),
+    scale("b",t("bitter"),t("none"),t("much")),scale("s",t("sour"),t("none"),t("much")),scale("y",t("body"),t("thin"),t("heavy")))}
+const cleanRating=r=>{const o={};for(const k of["o","b","s","y"])if(r[k])o[k]=r[k];return o};
+
+/* ---- brew view ---- */
+function renderRec(){
+  const box=$("rec");if(!box)return;box.replaceChildren();
+  const bean=beanById(draft.beanId);if(!bean)return;
+  const sims=similar(bean,draft.method,draft),best=bestOf(sims),last=sims[0],row=ruleFor(bean,draft.method,draft);
+  const card=(title,body,sub,use,wide)=>el("div",{class:"r"+(wide?" wide":"")},el("b",{},title),el("div",{},body),sub&&sub.length?el("div",{class:"sugg"},sub.map(s=>el("div",{},s))):null,use?el("button",{class:"btn sm",onclick:use},t("use")):null);
+  const cards=[];
+  cards.push(card(t("recRule"),row?ruleText(row,draft.grinder):t("recNoRule"),null,row?()=>{clearNumbers();fillFrom(ruleToDraft(row,draft.grinder));renderBrew()}:null,true));
+  const bs=b=>brewSummary(b)+(b.rating&&b.rating.o?"  "+stars(b.rating.o):"");
+  const use=b=>()=>{clearNumbers();fillFrom(b);renderBrew()};
+  cards.push(best?card(t("recBest"),bs(best),suggestFor(best),use(best)):card(t("recBest"),t("recNone")));
+  cards.push(last&&last!==best?card(t("recLast"),bs(last),suggestFor(last),use(last)):card(t("recLast"),last?"= "+t("recBest"):t("recNone")));
+  box.append(...cards);
+  const age=daysBetween(bean.roastDate,Date.now());
+  if(age!=null&&age<5&&(draft.method==="dedica"||bean.usage==="esp"))box.append(el("div",{class:"r wide"},t("ageNew")));
+  else if(age!=null&&age>42)box.append(el("div",{class:"r wide"},t("ageOld")));
+}
+function grindControl(){
+  const d=draft,g=d.grinder;
+  if(g==="timemore"){
+    const v=d.grind||0,T=Math.floor(v/TM.perTurn),N=Math.floor((v%TM.perTurn)/TM.perNum),C=v%TM.perNum;
+    const set=(a,b,c)=>{d.grind=a*TM.perTurn+b*TM.perNum+c;const x=$("tmTot");if(x)x.textContent=t("total")+": "+d.grind+" "+t("clicks")};
+    const inp=(val,max,lbl,fn)=>el("div",{class:"f",style:"flex:0 1 90px"},el("label",{},lbl),el("input",{type:"number",inputmode:"numeric",min:0,max,step:1,value:val,oninput:e=>fn(Math.max(0,Math.min(max,parseInt(e.target.value||"0",10)||0)))}));
+    let a=T,b=N,c=C;const upd=()=>set(a,b,c);
+    return el("div",{},el("div",{class:"row"},inp(T,9,t("turns"),x=>{a=x;upd()}),inp(N,TM.perTurn/TM.perNum-1,t("numLbl"),x=>{b=x;upd()}),inp(C,TM.perNum-1,t("clicks"),x=>{c=x;upd()}),el("span",{class:"muted small",id:"tmTot"},t("total")+": "+v+" "+t("clicks"))));
+  }
+  if(g==="hario")return el("div",{},el("div",{class:"row"},numIn("grind",t("grind"),t("klik"),1)),el("details",{open:true},el("summary",{},t("guideHario")),harioSvg()));
+  return el("div",{class:"row"},numIn("grind",t("grind"),"1–11",0.25));
+}
+function harioSvg(){
+  const ns="http://www.w3.org/2000/svg",d=document.createElementNS(ns,"svg");d.setAttribute("viewBox","0 0 360 170");d.setAttribute("class","diag");
+  d.innerHTML='<circle cx="90" cy="85" r="46" fill="none" stroke="#000" stroke-width="2"/><circle cx="90" cy="85" r="14" fill="#c8c8c8" stroke="#000"/>'+
+  '<path d="M90 28 A57 57 0 0 1 147 85" fill="none" stroke="#2f5d8a" stroke-width="3"/><polygon points="140,80 154,80 147,94" fill="#2f5d8a"/>'+
+  '<path d="M33 85 A57 57 0 0 0 90 142" fill="none" stroke="#b0592d" stroke-width="3"/><polygon points="85,135 85,149 99,142" fill="#b0592d"/>'+
+  '<text x="170" y="52" font-size="14" fill="#2f5d8a">↻ '+t("hCw")+'</text><text x="170" y="82" font-size="14" fill="#b0592d">↺ '+t("hCcw")+'</text><text x="170" y="116" font-size="13" fill="#555">'+t("hZero")+'</text><text x="170" y="136" font-size="12" fill="#555">'+(LANG==="cs"?"pohled zespodu na matici":"view from the bottom nut")+'</text>';
+  return el("div",{},d,el("div",{class:"small muted"},t("harioTxt")));
+}
+function renderBrew(){
+  const box=$("v-brew");box.replaceChildren();
+  const bl=activeBeans();
+  if(!bl.length){box.append(el("div",{class:"card"},el("p",{class:"muted"},t("noBeans")),el("button",{class:"btn primary",onclick:()=>go("beans")},t("addBeans"))));return}
+  if(!draft||!beanById(draft.beanId)){const l=brewsAll()[0];draft=newDraft(l?l.method:"aero",(l&&beanById(l.beanId)&&!beanById(l.beanId).archived)?l.beanId:bl[0].id);autoPrefill()}
+  const d=draft,bean=beanById(d.beanId),age=daysBetween(bean.roastDate,Date.now());
+  const rerec=()=>renderRec();
+  box.append(el("div",{class:"card"},
+    el("div",{class:"row"},el("div",{class:"f",style:"flex:3 1 220px"},el("label",{},t("bean")),sel(bl.map(b=>[b.id,beanLabel(b)]),d.beanId,v=>{d.beanId=v;autoPrefill();renderBrew()})),
+      el("button",{class:"btn",onclick:repeatLast,disabled:!brewsAll().length},t("repeat"))),
+    el("div",{class:"small muted"},[t("r_"+bean.roast),t("p_"+bean.process),bean.usage?t("us_"+bean.usage):"",age!=null?age+" "+t("age"):""].filter(Boolean).join(" · ")),
+    el("div",{class:"row",style:"margin-top:10px"},el("div",{},el("div",{class:"lbl"},t("method")),seg(METHODS,d.method,m=>{d.method=m;d.grinder=DEF_GRINDER[m];autoPrefill();resetTimer();renderBrew()},m=>t("m_"+m))))));
+  box.append(el("div",{class:"card soft"},el("h3",{},t("recT")),el("div",{class:"rec",id:"rec"})));
+  /* method fields */
+  const F=[];
+  if(d.method==="aero")F.push(el("div",{class:"row"},el("div",{},el("div",{class:"lbl"},t("f_style")),seg(["flt","esp"],d.style,v=>{d.style=v;autoPrefill();renderBrew()},v=>t("o_"+v))),el("div",{},el("div",{class:"lbl"},t("f_cap")),seg(["std","flow"],d.cap,v=>{d.cap=v;renderBrew()},v=>t("o_"+v))),el("label",{class:"small",style:"display:flex;gap:6px;align-items:center"},el("input",{type:"checkbox",...(d.inv?{checked:true}:{}),onchange:e=>{d.inv=e.target.checked}}),t("f_inv"))),el("div",{class:"row"},numIn("water",t("f_water"),"g",1),numIn("temp",t("f_temp"),"°C",1),numIn("bloomG",t("f_bloom"),"g",1)));
+  if(d.method==="dedica")F.push(el("div",{class:"row"},el("div",{},el("div",{class:"lbl"},t("f_pf")),seg(["stock","bottomless"],d.pf,v=>{d.pf=v;autoPrefill();renderBrew()},v=>t("o_"+v))),el("div",{},el("div",{class:"lbl"},t("f_dtemp")),seg(["low","medium","high"],d.dTemp,v=>{d.dTemp=v;renderBrew()},v=>t("o_"+v)))),el("div",{class:"row"},numIn("yieldG",t("f_yield"),"g",1)));
+  if(d.method==="batch")F.push(el("div",{class:"row"},numIn("water",t("f_waterml"),"ml",10)));
+  if(d.method==="v60")F.push(el("div",{class:"row"},numIn("water",t("f_water"),"g",1),numIn("temp",t("f_temp"),"°C",1),numIn("bloomG",t("f_bloom"),"g",1)));
+  box.append(el("div",{class:"card"},F,
+    el("div",{class:"row"},numIn("whole",t("whole"),"g",0.1),numIn("ground",t("ground"),"g",0.1)),
+    el("div",{class:"row"},el("div",{},el("div",{class:"lbl"},t("grinder")),seg(GRINDERS,d.grinder,g=>{d.grinder=g;prefillGrind();renderBrew()},g=>t("g_"+g)))),
+    grindControl()));
+  /* timer */
+  box.append(el("div",{class:"card timer"},el("div",{class:"lbl"},t("timer")),el("div",{id:"tdisp"},"0:00.0"),el("div",{class:"row",id:"tbtns"}),el("div",{class:"laps",id:"tlaps"}),
+    el("div",{class:"row",style:"justify-content:center;margin-top:8px"},el("div",{class:"f",style:"flex:0 1 140px"},el("label",{},t("time")),el("input",{id:"timeIn",type:"number",inputmode:"decimal",value:d.timeS??"",oninput:e=>{d.timeS=num(e.target.value)}})))));
+  /* rating + note */
+  const rb=el("div",{});const paint=()=>rb.replaceChildren(rateBlock(d.rating,paint));paint();
+  box.append(el("div",{class:"card"},el("details",{},el("summary",{},t("rating")),rb),el("div",{class:"f"},el("label",{},t("note")),el("textarea",{oninput:e=>{d.note=e.target.value}},d.note||""))),
+    el("button",{class:"btn primary",style:"width:100%;min-height:48px;font-size:18px",onclick:saveBrew},t("save")));
+  renderRec();renderTimerBtns();if(timer&&!timer.stop){runTick();takeWake()}else paintTimer();
+}
+async function saveBrew(){
+  const d=draft,bean=beanById(d.beanId);if(!bean)return;
+  const b={id:uid(),upd:Date.now(),ts:Date.now(),beanId:d.beanId,age:daysBetween(bean.roastDate,Date.now()),method:d.method,grinder:d.grinder,grind:d.grind,whole:d.whole,ground:d.ground,water:d.water,yieldG:d.yieldG,temp:d.temp,bloomG:d.bloomG,timeS:d.timeS,laps:d.laps||{},note:d.note||"",rating:cleanRating(d.rating)};
+  if(d.method==="aero"){b.style=d.style;b.cap=d.cap;b.inv=!!d.inv}
+  if(d.method==="dedica"){b.pf=d.pf;b.basket=d.pf==="stock"?"pressurized":"standard";b.dTemp=d.dTemp}
+  state.data.brews.push(b);resetTimer();d.ground=null;d.timeS=null;d.laps={};d.rating={};d.note="";
+  toast(t("saved"));logFilter="";await persist();go("log");
+}
+
+/* ---- log view ---- */
+function openRate(b){
+  const r={...(b.rating||{})};let note=b.note||"";const p=$("ratePanel");
+  const paint=()=>{p.replaceChildren(el("h3",{},beanLabel(beanById(b.beanId)||{roastery:"?",name:""})),rateBlock(r,paint),el("div",{class:"f"},el("label",{},t("note")),el("textarea",{oninput:e=>{note=e.target.value}},note)),
+    el("div",{class:"acts"},el("button",{class:"btn",onclick:()=>$("rateOv").classList.remove("show")},t("cancel")),el("button",{class:"btn primary",onclick:async()=>{b.rating=cleanRating(r);b.note=note;b.upd=Date.now();$("rateOv").classList.remove("show");await persist();go("log")}},t("save"))))};
+  paint();$("rateOv").classList.add("show");
+}
+function renderLog(){
+  const box=$("v-log");box.replaceChildren();
+  const all=brewsAll();
+  if(!all.length){box.append(el("div",{class:"empty"},t("logEmpty")));return}
+  box.append(el("div",{class:"row"},el("div",{class:"f"},sel([["",t("bean")+": —"],...beans().map(b=>[b.id,beanLabel(b)])],logFilter,v=>{logFilter=v;renderLog()}))));
+  for(const b of all.filter(x=>!logFilter||x.beanId===logFilter)){
+    const bean=beanById(b.beanId)||{roastery:"?",name:"?"},sg=suggestFor(b),r=b.rating||{};
+    box.append(el("div",{class:"card brew"},
+      el("h3",{},beanLabel(bean),el("span",{class:"chip warm"},t("m_"+b.method)),r.o?el("span",{class:"chip ok"},stars(r.o)):null),
+      el("div",{class:"meta"},fmtDT(b.ts)+(b.age!=null?" · "+b.age+" "+t("age"):"")),
+      el("div",{},brewSummary(b)),
+      b.laps&&Object.keys(b.laps).length?el("div",{class:"meta"},Object.entries(b.laps).map(([k,v])=>t(k)+" "+fmtT(v)).join(" · ")):null,
+      (r.b||r.s||r.y)?el("div",{class:"meta"},[r.b?t("bitter")+" "+r.b+"/5":"",r.s?t("sour")+" "+r.s+"/5":"",r.y?t("body")+" "+r.y+"/5":""].filter(Boolean).join(" · ")):null,
+      b.note?el("div",{class:"small"},b.note):null,
+      sg.length?el("div",{class:"sugg"},el("b",{},t("sg")+":"),sg.map(s=>el("div",{},s))):null,
+      el("div",{class:"row",style:"margin:8px 0 0"},
+        el("button",{class:"btn sm",onclick:()=>openRate(b)},r.o?t("edit"):t("rate")),
+        el("button",{class:"btn sm",onclick:()=>{draft=newDraft(b.method,b.beanId);fillFrom(b);draft.dTemp=b.dTemp||draft.dTemp;resetTimer();go("brew")}},t("again")),
+        el("button",{class:"btn sm",onclick:async()=>{if(confirm(t("confirmDel"))){b.del=true;b.upd=Date.now();await persist();go("log")}}},t("del")))));
+  }
+}
+
+/* ---- beans view ---- */
+let editBean=null;
+function beanForm(){
+  const b=editBean||{roastery:"",name:"",origin:"",variety:"",altitude:"",process:"washed",roast:"light",usage:"flt",roastDate:"",buyDate:today(),price:null,grams:250,notes:""};
+  const txt=(k,l)=>el("div",{class:"f"},el("label",{},t(l)),el("input",{type:"text",value:b[k]||"",oninput:e=>{b[k]=e.target.value}}));
+  const dt=(k,l)=>el("div",{class:"f"},el("label",{},t(l)),el("input",{type:"date",value:b[k]||"",oninput:e=>{b[k]=e.target.value}}));
+  const sl=(k,l,vals,pre)=>el("div",{class:"f"},el("label",{},t(l)),sel(vals.map(v=>[v,t(pre+v)]),b[k],v=>{b[k]=v}));
+  return el("details",{class:"card",...((editBean||!beans().length)?{open:true}:{})},el("summary",{},t(editBean?"editBean":"addBean")),
+    el("div",{class:"row"},txt("roastery","roastery"),txt("name","beanName")),
+    el("div",{class:"row"},txt("origin","origin"),txt("variety","variety"),txt("altitude","altitude")),
+    el("div",{class:"row"},sl("process","process",["washed","natural","honey","other"],"p_"),sl("roast","roastLvl",["light","medium","dark"],"r_"),sl("usage","usage",["flt","esp","omni"],"us_")),
+    el("div",{class:"row"},dt("roastDate","roastDate"),dt("buyDate","buyDate"),el("div",{class:"f"},el("label",{},t("price")),el("input",{type:"number",inputmode:"decimal",value:b.price??"",oninput:e=>{b.price=num(e.target.value)}})),el("div",{class:"f"},el("label",{},t("grams")),el("input",{type:"number",inputmode:"numeric",value:b.grams??"",oninput:e=>{b.grams=num(e.target.value)}}))),
+    txt("notes","tastingNotes"),
+    el("div",{class:"row",style:"margin-top:10px"},el("button",{class:"btn primary",onclick:async()=>{if(!b.roastery.trim()||!b.name.trim()){toast("?");return}b.upd=Date.now();if(!b.id){b.id=uid();state.data.beans.push(b)}editBean=null;await persist();go("beans")}},t("save")),editBean?el("button",{class:"btn",onclick:()=>{editBean=null;renderBeans()}},t("cancel")):null));
+}
+function renderBeans(){
+  const box=$("v-beans");box.replaceChildren();
+  if(!state.data){return}
+  box.append(beanForm());
+  const list=beans().filter(b=>showArch||!b.archived).sort((a,b)=>(b.buyDate||"").localeCompare(a.buyDate||""));
+  for(const b of list){
+    const age=daysBetween(b.roastDate,Date.now()),av=avgRating(b.id),nb=brewsAll().filter(x=>x.beanId===b.id).length;
+    box.append(el("div",{class:"card"+(b.archived?" muted":"")},
+      el("h3",{},beanLabel(b),age!=null&&!b.archived?el("span",{class:"chip warm"},age+" "+t("age")):null),
+      el("div",{class:"meta small muted"},[b.origin,b.variety,b.altitude,t("p_"+b.process),t("r_"+b.roast),b.usage?t("us_"+b.usage):""].filter(Boolean).join(" · ")),
+      el("div",{class:"small"},[b.price!=null&&b.grams?b.price+" Kč · "+(b.price/b.grams*100).toFixed(0)+" "+t("per100"):"",b.buyDate||"",nb?nb+" "+t("brews"):"",av?t("avg")+" "+av.v.toFixed(1)+"★":""].filter(Boolean).join(" · ")),
+      b.notes?el("div",{class:"small muted"},b.notes):null,
+      el("div",{class:"row",style:"margin:8px 0 0"},
+        el("button",{class:"btn sm",onclick:()=>{editBean=b;renderBeans();window.scrollTo(0,0)}},t("edit")),
+        el("button",{class:"btn sm",onclick:async()=>{b.archived=!b.archived;b.upd=Date.now();await persist();go("beans")}},b.archived?t("unarchive"):t("archive")),
+        el("button",{class:"btn sm",onclick:async()=>{if(confirm(t("confirmDel"))){b.del=true;b.upd=Date.now();await persist();go("beans")}}},t("del")))));
+  }
+  box.append(el("label",{class:"small muted",style:"display:flex;gap:6px;align-items:center"},el("input",{type:"checkbox",...(showArch?{checked:true}:{}),onchange:e=>{showArch=e.target.checked;renderBeans()}}),t("showArch")));
+}
+
+/* ---- guide view ---- */
+function download(name,text,type){const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type||"application/json"})),download:name});document.body.append(a);a.click();a.remove()}
+function renderGuide(){
+  const box=$("v-guide");box.replaceChildren();
+  box.append(el("div",{class:"card"},el("h3",{},t("guideHario")),harioSvg()));
+  if(RULES){
+    const rows=RULES.rows.map(r=>el("tr",{},el("td",{},r.method_variant.replace("_"," ")),el("td",{},t("r_"+r.roast)),el("td",{},ruleText(r,"__")),
+      el("td",{},[r.grind&&r.grind.opus?"Opus "+rng(r.grind.opus):"",r.grind&&r.grind.timemore_clicks?"C3 "+rng(r.grind.timemore_clicks):"",r.grind&&r.grind.hario_clicks?"Hario "+rng(r.grind.hario_clicks):""].filter(Boolean).join(" · "))));
+    box.append(el("div",{class:"card"},el("h3",{},t("guideRules")),el("div",{class:"small muted"},"Starting ranges, to be calibrated by taste. "+(RULES.grind_values_are||"")),
+      el("div",{class:"tblwrap"},el("table",{},el("thead",{},el("tr",{},["Method","Roast","Recipe","Grind"].map(h=>el("th",{},h)))),el("tbody",{},rows)))));
+    const gs=RULES.grinder_scales||{};
+    box.append(el("div",{class:"card"},el("h3",{},t("guideScale")),Object.entries(gs).map(([k,v])=>el("p",{class:"small"},el("b",{},k.replace(/_/g," ")+": "),v.scale||"",(v.flags&&v.flags.length)?el("span",{class:"muted"}," ("+v.flags.join("; ")+")"):null))));
+    const urls=[...new Set(RULES.rows.flatMap(r=>r.sources||[]).concat((RULES.modifiers||[]).flatMap(m=>m.sources||[])))];
+    box.append(el("div",{class:"card"},el("details",{},el("summary",{},"Sources"),el("ul",{class:"small"},urls.map(u=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener"},u)))))));
+  }
+  box.append(el("div",{class:"card"},el("div",{class:"row"},
+    el("button",{class:"btn",disabled:!state.data||state.demo,onclick:async()=>{const b=await encryptData(state.data,state.key,state.salt,state.iter);download("coffee-backup-"+today()+".enc.json",JSON.stringify(b))}},t("backup")),
+    el("button",{class:"btn",disabled:!state.data,onclick:()=>{const H=["date","bean","method","variant","grinder","grind","whole","ground","water","yield","temp","time","overall","bitter","sour","body","note"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const L=[H.join(",")];for(const b of brewsAll()){const bn=beanById(b.beanId);L.push([new Date(b.ts).toISOString(),bn?beanLabel(bn):"",b.method,b.style||b.pf||"",b.grinder,b.grind,b.whole,b.ground,b.water,b.yieldG,b.temp,b.timeS,b.rating&&b.rating.o,b.rating&&b.rating.b,b.rating&&b.rating.s,b.rating&&b.rating.y,b.note].map(q).join(","))}download("coffee-brews-"+today()+".csv",L.join("\n"),"text/csv")}},t("exportCsv"))),
+    el("div",{class:"small muted"},t("lost"))));
+}
+
+/* ============ init ============ */
+function applyStatic(){
+  document.documentElement.lang=LANG;document.title=t("title");$("title").textContent=t("title");
+  $("langBtn").textContent=LANG==="cs"?"EN":"CS";$("lockBtn").textContent=t("lock");$("setBtn").textContent=t("settings");
+  document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
+  if(state.status)setStatus(state.status);
+}
+$("langBtn").onclick=()=>{LANG=LANG==="cs"?"en":"cs";store.set("cf.lang",LANG);applyStatic();go(view)};
+$("lockBtn").onclick=lock;
+function openSettings(){$("sRepo").value=store.get("cf.repo")||"";$("sTok").value=store.get("cf.token")||"";$("settings").classList.add("show")}
+$("setBtn").onclick=openSettings;$("demoConnect").onclick=openSettings;
+$("sCancel").onclick=()=>$("settings").classList.remove("show");
+$("sSave").onclick=()=>{const r=$("sRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");store.set("cf.repo",r||null);store.set("cf.token",$("sTok").value.trim()||null);$("settings").classList.remove("show");draft=null;load()};
+$("sOff").onclick=()=>{store.set("cf.repo",null);store.set("cf.token",null);store.set("cf.local",null);idbSet("key",null);$("settings").classList.remove("show");state.data=null;draft=null;load()};
+window.addEventListener("online",()=>{if(!state.demo&&state.status==="off")load()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&timer&&!timer.stop)takeWake()});
+applyStatic();
+fetch("rules.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{RULES=j;if(view==="brew")renderRec();if(view==="guide")renderGuide()}).catch(()=>{}).finally(()=>load());
+</script>
+</body>
+</html>
