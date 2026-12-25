@@ -1,0 +1,516 @@
+{
+ "img/lacasablu-18d4f6adb7.jpg": {
+  "transcribed": "2026-12-15T10:50:29+01:00",
+  "title": "polední menu",
+  "note": "Malá polévka k menu 24 Kč / Menu 218,- | Velká polévka k menu 44 Kč / Menu 238,-. K polednímu menu studený čaj zdarma",
+  "days": {
+   "2026-12-21": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Sopa Azteca",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Burrito s kachním masem",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-22": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Sopa de tortilla",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Quesadilla hovězí s avokádem",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-23": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka čočková",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Tacos s hovězím masem",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-24": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "ZAVŘENO",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-25": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "ZAVŘENO",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-26": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "Sopa de fideos y tacos",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-27": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "Sopa de fideos y tacos",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ]
+  }
+ },
+ "img/lacasablu-fc3cf001de.jpg": {
+  "transcribed": "2026-12-15T10:50:29+01:00",
+  "title": "polední menu 7. 12.–27. 12.",
+  "week": {
+   "from": "2026-12-07",
+   "to": "2026-12-27",
+   "sections": [
+    {
+     "name": "Klasika s polévkou",
+     "items": [
+      {
+       "name": "Nachos kuřecí pro 1 os.",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Quesadilla cuketa a lilek",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Burrito chile con carne",
+       "price": "232 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Speciál s polévkou",
+     "items": [
+      {
+       "name": "Quesadilla krevetová",
+       "price": "264 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Super speciál s polévkou",
+     "items": [
+      {
+       "name": "Hovězí fajitas",
+       "price": "349 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Nabídka nápojů k polednímu menu",
+     "items": [
+      {
+       "name": "Pepsi nebo Mirinda 0,25L",
+       "price": "29 Kč"
+      },
+      {
+       "name": "Staropramen 0,3L",
+       "price": "25 Kč"
+      },
+      {
+       "name": "Staropramen 0,5L",
+       "price": "35 Kč"
+      }
+     ],
+     "extra": true
+    }
+   ]
+  }
+ },
+ "img/bozskalahvice-9ed83a5313.png": {
+  "transcribed": "2026-12-21T07:53:05+01:00",
+  "title": "týdenní nabídka 21.12.– 25.12.",
+  "days": {
+   "2026-12-21": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Hráškový krém s mátou",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Pečené králičí stehno, špenát, bramborové knedlíky",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Čočkové placky, salát s pečeným marinovaným květákem, jogurtový dip",
+       "price": "185 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-22": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Kuřecí vývar s domácími nudlemi",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Medailonky z vepřové panenky s perníkovou omáčkou, šťouchané brambory",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Tvarohové noky se špenátem, v rajčatové omáčce",
+       "price": "190 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-23": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Mrkvový krém se zázvorem",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Kuřecí souvlaki, grilovaná zelenina, citronový dip",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Pečené brambory plněné bylinkovým tvarohem, salát",
+       "price": "180 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-24": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "ŠTĚDRÝ DEN – ZAVŘENO",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-25": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "1. SVÁTEK VÁNOČNÍ – ZAVŘENO",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-26": [
+    {
+     "name": "",
+     "items": [
+      {
+       "name": "2. SVÁTEK VÁNOČNÍ – ZAVŘENO",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ]
+  }
+ },
+ "img/lacasablu-cac89a8956.jpg": {
+  "transcribed": "2026-12-21T10:50:39+01:00",
+  "title": "polední menu",
+  "note": "Malá polévka k menu 24 Kč / Menu 218,- | Velká polévka k menu 44 Kč / Menu 238,-. K polednímu menu studený čaj zdarma",
+  "days": {
+   "2026-12-28": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka zeleninová krémová",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Quesadilla s vepřovou panenkou a jalapeňos",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-29": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Česnečka",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Burger s kuřecím masem, rukolou a rajčaty",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-30": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka fazolová s kokosovým mlékem",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Vepřová panenka na cibulce s bramborem na rozmarýnu",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-31": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévkas mexická koriandrová s masovými kuličkami",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "SILVESTR (menu není)",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-01": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka rajčatová s parmezánem",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "SVÁTEK (menu není)",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-02": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka hrachová s klobásou",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-03": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka hrachová s klobásou",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ]
+  }
+ },
+ "img/lacasablu-0a08772eb5.jpg": {
+  "transcribed": "2026-12-21T10:50:39+01:00",
+  "title": "polední menu 28. 12.–17. 1.",
+  "week": {
+   "from": "2026-12-28",
+   "to": "2027-01-17",
+   "sections": [
+    {
+     "name": "Klasika s polévkou",
+     "items": [
+      {
+       "name": "Nachos vegetaránské pro 1 os.",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Quesadilla al pastor",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Burrito kuřecí",
+       "price": "232 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Speciál s polévkou",
+     "items": [
+      {
+       "name": "Quesadilla s trhaným hovězím",
+       "price": "264 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Super speciál s polévkou",
+     "items": [
+      {
+       "name": "Parillada",
+       "price": "414 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Nabídka nápojů k polednímu menu",
+     "items": [
+      {
+       "name": "Pepsi nebo Mirinda 0,25L",
+       "price": "29 Kč"
+      },
+      {
+       "name": "Staropramen 0,3L",
+       "price": "25 Kč"
+      },
+      {
+       "name": "Staropramen 0,5L",
+       "price": "35 Kč"
+      }
+     ],
+     "extra": true
+    }
+   ]
+  }
+ }
+}
