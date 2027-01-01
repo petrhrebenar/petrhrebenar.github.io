@@ -1,0 +1,456 @@
+{
+ "img/lacasablu-cac89a8956.jpg": {
+  "transcribed": "2026-12-21T10:50:39+01:00",
+  "title": "polední menu",
+  "note": "Malá polévka k menu 24 Kč / Menu 218,- | Velká polévka k menu 44 Kč / Menu 238,-. K polednímu menu studený čaj zdarma",
+  "days": {
+   "2026-12-28": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka zeleninová krémová",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Quesadilla s vepřovou panenkou a jalapeňos",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-29": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Česnečka",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Burger s kuřecím masem, rukolou a rajčaty",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-30": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka fazolová s kokosovým mlékem",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Vepřová panenka na cibulce s bramborem na rozmarýnu",
+       "price": "194 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-31": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévkas mexická koriandrová s masovými kuličkami",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "SILVESTR (menu není)",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-01": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka rajčatová s parmezánem",
+       "price": ""
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "SVÁTEK (menu není)",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-02": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka hrachová s klobásou",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-03": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Polévka hrachová s klobásou",
+       "price": ""
+      }
+     ],
+     "extra": false
+    }
+   ]
+  }
+ },
+ "img/lacasablu-0a08772eb5.jpg": {
+  "transcribed": "2026-12-21T10:50:39+01:00",
+  "title": "polední menu 28. 12.–17. 1.",
+  "week": {
+   "from": "2026-12-28",
+   "to": "2027-01-17",
+   "sections": [
+    {
+     "name": "Klasika s polévkou",
+     "items": [
+      {
+       "name": "Nachos vegetaránské pro 1 os.",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Quesadilla al pastor",
+       "price": "232 Kč"
+      },
+      {
+       "name": "Burrito kuřecí",
+       "price": "232 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Speciál s polévkou",
+     "items": [
+      {
+       "name": "Quesadilla s trhaným hovězím",
+       "price": "264 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Super speciál s polévkou",
+     "items": [
+      {
+       "name": "Parillada",
+       "price": "414 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Nabídka nápojů k polednímu menu",
+     "items": [
+      {
+       "name": "Pepsi nebo Mirinda 0,25L",
+       "price": "29 Kč"
+      },
+      {
+       "name": "Staropramen 0,3L",
+       "price": "25 Kč"
+      },
+      {
+       "name": "Staropramen 0,5L",
+       "price": "35 Kč"
+      }
+     ],
+     "extra": true
+    }
+   ]
+  }
+ },
+ "img/donna-f6337630d6.jpg": {
+  "transcribed": "2026-12-28T07:50:52+01:00",
+  "title": "polední nabídka po – st 28. – 30. 12. 2026, 11:00–15:00",
+  "note": "Polévka k hlavnímu jídlu za 45 Kč. Při osobním odběru menubox za 10 Kč. V době polední nabídky půlení pizzy za příplatek 20 Kč.",
+  "week": {
+   "from": "2026-12-28",
+   "to": "2026-12-30",
+   "sections": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Minestrone",
+       "price": "59 Kč"
+      },
+      {
+       "name": "Polévka dle denní nabídky",
+       "price": "59 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Pizza Chorizo (rajčatový omáčka, mozzarella, salám chorizo)",
+       "price": "169 Kč"
+      },
+      {
+       "name": "Koprová omáčka se zastřeným vejcem (2ks) a vařeným bramborem",
+       "price": "169 Kč"
+      },
+      {
+       "name": "Naše čerstvé vaječné špagety s kuřecím masem, žampiony, cibulkou a smetanou",
+       "price": "169 Kč"
+      },
+      {
+       "name": "Smažený kuřecí savojský řízek s bramborovou kaší",
+       "price": "175 Kč"
+      },
+      {
+       "name": "Pizza Grandiosa (rajčatová omáčka, sýr mozzarella, šunka, salám, slanina, žampiony, olivy)",
+       "price": "179 Kč"
+      },
+      {
+       "name": "Wrap plněný grilovanými kuřecími kousky, čerstvou zeleninou a americkým dresinkem",
+       "price": "179 Kč"
+      },
+      {
+       "name": "150g Kuřecí medailonky ve slaninovém župánku s glazovanou zeleninou, šťouchaný brambor s cibulkou",
+       "price": "185 Kč"
+      },
+      {
+       "name": "Pizza „Pietro“ (italská sušená šunka, smetana, mozzarella, rajčata, čerstvá bazalka)",
+       "price": "189 Kč"
+      },
+      {
+       "name": "Naše vaječné fusilli s krevetami, krémovou tomatovou omáčkou a grilovaná cuketa",
+       "price": "199 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Dezert",
+     "items": [
+      {
+       "name": "2ks Borůvkové kynuté knedlíky se zakysanou smetanou a žahourem",
+       "price": "79 Kč"
+      }
+     ],
+     "extra": true
+    },
+    {
+     "name": "Nápoje",
+     "items": [
+      {
+       "name": "Kozel 11° 0,3l",
+       "price": "53 Kč"
+      },
+      {
+       "name": "Kozel 11° 0,5l",
+       "price": "59 Kč"
+      },
+      {
+       "name": "Pilsner Urquell 0,3l",
+       "price": "60 Kč"
+      },
+      {
+       "name": "Pilsner Urquell 0,5l",
+       "price": "78 Kč"
+      },
+      {
+       "name": "Točená malinová limonáda 0,3l",
+       "price": "33 Kč"
+      },
+      {
+       "name": "Točená malinová limonáda 0,5l",
+       "price": "43 Kč"
+      },
+      {
+       "name": "Naše citronovo-mátová lim. 0,3l",
+       "price": "35 Kč"
+      }
+     ],
+     "extra": true
+    }
+   ]
+  }
+ },
+ "img/bozskalahvice-c061505d17.png": {
+  "transcribed": "2026-12-28T09:50:53+01:00",
+  "title": "týdenní nabídka 28.12.– 1.1.",
+  "days": {
+   "2026-12-28": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Frankfurtská s párkem",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Kuřecí rarášci, pečené brambory, salát",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Falafel v omáčce z pečených rajčat, koriandr, naan",
+       "price": "185 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-29": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Celerový krém s chilli olejem, krutony",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Boloňské špagety, sýr Braunauer",
+       "price": "190 Kč"
+      },
+      {
+       "name": "Tofu karbanátky, bramborová kaše, salát",
+       "price": "185 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-30": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Dršťková polévka z hlívy ústřičné",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Hovězí plátky v kaparové omáčce, šťouchané brambory",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Zeleninové karí s cizrnou a tempehem, jasmínová rýže",
+       "price": "190 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2026-12-31": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Květáková s kokosovým mlékem, kurkumou a praženými semínky",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Jamajské kuře, dušená rýže s fazolemi",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Noky se šalvějovou omáčkou a pečenými cherry rajčaty",
+       "price": "190 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ],
+   "2027-01-01": [
+    {
+     "name": "Polévky",
+     "items": [
+      {
+       "name": "Česnečka se sýrem",
+       "price": "85 Kč"
+      }
+     ],
+     "extra": false
+    },
+    {
+     "name": "Hlavní jídla",
+     "items": [
+      {
+       "name": "Kachní prso sous-vide na pomerančích, domácí hranolky",
+       "price": "195 Kč"
+      },
+      {
+       "name": "Čočka na kyselo se sázenými vejci, salát z kysaného zelí",
+       "price": "180 Kč"
+      }
+     ],
+     "extra": false
+    }
+   ]
+  }
+ }
+}
